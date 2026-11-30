@@ -61,8 +61,8 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
       className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <Reveal className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-3">
-          <div className="inline-flex items-center justify-center gap-2">
+        <Reveal className="max-w-2xl text-left mb-10 sm:mb-12 space-y-3">
+          <div className="inline-flex items-center gap-2">
             <FolderKanban className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.18em] uppercase text-[var(--accent)]">
               {copy.eyebrow}
@@ -83,7 +83,7 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
         <div
           role="tablist"
           aria-label={copy.heading}
-          className="flex flex-wrap justify-center items-center gap-2 mb-9 sm:mb-12"
+          className="flex flex-wrap justify-start items-center gap-2 mb-9 sm:mb-12"
         >
           {PROJECT_CATEGORIES.map(({id, Icon}) => {
             const isActive = selectedCategory === id;
@@ -108,8 +108,8 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
           })}
         </div>
 
-        {/* Clean 2-column Exhibit Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 text-left">
+        {/* Clean 3-column Exhibit Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 text-left">
           {filteredProjects.map((project, idx) => {
             const CatIcon = CATEGORY_ICON_MAP[project.category] ?? Code2;
             const localizedCategory = copy.categoryLabels[project.category];
@@ -140,16 +140,6 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
                     />
-                    <div className="absolute top-3.5 left-4 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-white">
-                      <CatIcon
-                        className="w-3.5 h-3.5"
-                        style={{color: 'var(--accent-on-photo)'}}
-                        aria-hidden="true"
-                      />
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">
-                        {localizedCategory}
-                      </span>
-                    </div>
                     <p
                       className="absolute bottom-3 left-5 right-5 text-[11px] font-mono font-semibold"
                       style={{color: 'var(--accent-on-photo)'}}
@@ -158,14 +148,15 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="p-5 sm:p-6">
+                  <div className="p-5">
                     <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono">
+                      <CatIcon className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
                       <span className="text-[var(--accent)] font-semibold">{localizedCategory}</span>
                       <span aria-hidden="true">·</span>
                       <span>{copy.sampleSetupBadge}</span>
                     </div>
 
-                    <h3 className="mt-2.5 text-lg sm:text-xl font-bold text-[var(--text-primary)] tracking-tight group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="mt-2.5 text-lg font-bold text-[var(--text-primary)] tracking-tight group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
 
@@ -175,9 +166,9 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 pb-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs font-mono text-[var(--text-muted)]">
-                    {project.technologies.slice(0, 4).join(' · ')}
+                    {project.technologies.slice(0, 3).join(' · ')}
                   </p>
 
                   <button

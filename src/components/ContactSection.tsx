@@ -13,6 +13,38 @@ import {
 import {COMPANY_INFO, I18N, LanguageCode} from '../data/companyConfig';
 import {Reveal} from './MotionPrimitives';
 
+function YouTubeIcon({className = 'w-5 h-5'}: {className?: string}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+function FacebookIcon({className = 'w-5 h-5'}: {className?: string}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({className = 'w-5 h-5'}: {className?: string}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+    </svg>
+  );
+}
+
+function WhatsAppSocialIcon({className = 'w-5 h-5'}: {className?: string}) {
+  return (
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.68-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.53 18.42c-.32.9-1.85 1.71-2.55 1.81-.65.1-1.47.14-2.38-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.48-6.47-5.73-.19-.25-1.55-2.06-1.55-3.93s.98-2.79 1.33-3.17c.35-.38.76-.48 1.01-.48h.73c.24 0 .56-.09.87.66.32.77 1.09 2.66 1.18 2.85.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.99 1.63 2.13 2.64 1.47 1.31 2.7 1.71 3.08 1.9.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.22 1.05 2.6 1.24.38.19.63.29.73.44.1.16.1.92-.22 1.82z" />
+    </svg>
+  );
+}
+
 interface ContactSectionProps {
   lang: LanguageCode;
   preselectedService: string;
@@ -39,6 +71,7 @@ function getOptionsForLocale(code: LanguageCode): string[] {
   const loc = I18N[code];
   return [
     ...loc.services.map((s) => s.title),
+    loc.contact.extraServiceOptions.training,
     loc.contact.extraServiceOptions.integrated,
     loc.contact.extraServiceOptions.general,
   ];
@@ -246,31 +279,68 @@ export function ContactSection({lang, preselectedService}: ContactSectionProps) 
             </div>
 
             <div className="space-y-3.5">
-              <a
-                href={`${COMPANY_INFO.whatsappLink}?text=${encodeURIComponent(directWhatsAppText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-all duration-200 group"
+              <div
+                className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]"
                 style={{boxShadow: 'var(--shadow-card)'}}
               >
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]" />
+                <p className="text-xs font-mono text-[var(--accent)] font-semibold mb-3">
+                  {lang === 'fr' ? 'Réseaux Sociaux & WhatsApp' : 'Social Media & WhatsApp'}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    aria-label="YouTube"
+                    title="YouTube"
+                    className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 hover:border-[#FF0000]/50 hover:bg-[#FF0000]/10 hover:-translate-y-0.5 transition-all duration-200 group"
+                  >
+                    <YouTubeIcon className="w-5 h-5 text-[#FF0000]" />
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                      YouTube
                     </span>
-                    <p className="text-xs font-mono text-[var(--accent)] font-semibold">
-                      {copy.whatsappCardTitle}
-                    </p>
-                  </div>
-                  <p className="mt-0.5 text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors tabular-nums">
-                    {COMPANY_INFO.whatsappInternational} ({COMPANY_INFO.whatsappDisplay})
-                  </p>
+                  </a>
+
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    aria-label="Facebook"
+                    title="Facebook"
+                    className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 hover:border-[#1877F2]/50 hover:bg-[#1877F2]/10 hover:-translate-y-0.5 transition-all duration-200 group"
+                  >
+                    <FacebookIcon className="w-5 h-5 text-[#1877F2]" />
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                      Facebook
+                    </span>
+                  </a>
+
+                  <a
+                    href="#"
+                    onClick={(e) => e.preventDefault()}
+                    aria-label="Instagram"
+                    title="Instagram"
+                    className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 hover:border-[#E4405F]/50 hover:bg-[#E4405F]/10 hover:-translate-y-0.5 transition-all duration-200 group"
+                  >
+                    <InstagramIcon className="w-5 h-5 text-[#E4405F]" />
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                      Instagram
+                    </span>
+                  </a>
+
+                  <a
+                    href={`${COMPANY_INFO.whatsappLink}?text=${encodeURIComponent(directWhatsAppText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${COMPANY_INFO.whatsappInternational}`}
+                    title={`WhatsApp ${COMPANY_INFO.whatsappInternational}`}
+                    className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 hover:border-[#25D366]/50 hover:bg-[#25D366]/10 hover:-translate-y-0.5 transition-all duration-200 group"
+                  >
+                    <WhatsAppSocialIcon className="w-5 h-5 text-[#25D366]" />
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                      WhatsApp
+                    </span>
+                  </a>
                 </div>
-              </a>
+              </div>
 
               <a
                 href="tel:+233545452076"

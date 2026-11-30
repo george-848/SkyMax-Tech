@@ -48,9 +48,9 @@ export function TechExpertiseSection({lang}: TechExpertiseSectionProps) {
       id="tech"
       className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <Reveal className="max-w-2xl mx-auto mb-10 sm:mb-12 space-y-3">
-          <div className="inline-flex items-center justify-center gap-2">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left">
+        <Reveal className="max-w-2xl mb-10 sm:mb-12 space-y-3">
+          <div className="inline-flex items-center gap-2">
             <Cpu className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.18em] uppercase text-[var(--accent)]">
               {copy.eyebrow}
@@ -71,7 +71,7 @@ export function TechExpertiseSection({lang}: TechExpertiseSectionProps) {
         <div
           role="tablist"
           aria-label={copy.heading}
-          className="flex flex-wrap justify-center items-center gap-2 mb-8 sm:mb-10"
+          className="flex flex-wrap justify-start items-center gap-2 mb-8 sm:mb-10"
         >
           {FILTER_TABS.map(({id, Icon}) => {
             const isSelected = activeCategory === id;

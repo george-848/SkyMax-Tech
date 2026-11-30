@@ -7,36 +7,36 @@
 }
 
 /* ==========================================================================
-   Theme 1: Navy Prism (Default Dark — Deep Navy + Cyan / Violet / Amber Blend)
+   Theme 1: Obsidian Azure (Default Dark — Obsidian Slate + Sky-Azure & Gold)
    ========================================================================== */
 :root,
 :root[data-theme="cobalt-slate"] {
   color-scheme: dark;
-  --bg-primary: #0B1B33;
-  --bg-secondary: #081426;
-  --bg-surface: #0E1F3B;
-  --bg-surface-hover: #142A4F;
-  --bg-input: #060F1E;
-  --border-subtle: #252D46;
-  --text-primary: #F4F6FA;
-  --text-secondary: #9BA6BF;
-  --text-muted: #6E7C99;
-  --accent: #28E1F6;
-  --accent-hover: #67E8F9;
-  --accent-deep: #8C5DF8;
-  --accent-amber: #FAB338;
-  --accent-contrast: #040611;
-  --accent-soft: rgba(140, 93, 248, 0.14);
-  --accent-border: rgba(40, 225, 246, 0.34);
-  --accent-glow: rgba(140, 93, 248, 0.22);
-  --glow-cyan: rgba(40, 225, 246, 0.22);
-  --glow-violet: rgba(140, 93, 248, 0.28);
-  --glow-amber: rgba(250, 179, 56, 0.16);
-  --blend-gradient: linear-gradient(100deg, #28E1F6, #8C5DF8 55%, #FAB338);
-  --blend-gradient-duo: linear-gradient(135deg, #8C5DF8, #28E1F6);
-  --accent-on-photo: #28E1F6;
-  --hero-img-opacity: 0.36;
-  --shadow-card: 0 20px 45px -24px rgba(4, 6, 17, 0.9);
+  --bg-primary: #070C16;
+  --bg-secondary: #0B1220;
+  --bg-surface: #10192B;
+  --bg-surface-hover: #16233B;
+  --bg-input: #080E1B;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --text-primary: #F8FAFC;
+  --text-secondary: #B4C0D3;
+  --text-muted: #7C8CA6;
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --accent-deep: #0284C7;
+  --accent-amber: #F59E0B;
+  --accent-contrast: #04111F;
+  --accent-soft: rgba(56, 189, 248, 0.10);
+  --accent-border: rgba(56, 189, 248, 0.28);
+  --accent-glow: rgba(56, 189, 248, 0.12);
+  --glow-cyan: rgba(56, 189, 248, 0.14);
+  --glow-violet: rgba(2, 132, 199, 0.16);
+  --glow-amber: rgba(245, 158, 11, 0.08);
+  --blend-gradient: linear-gradient(105deg, #F8FAFC 0%, #7DD3FC 54%, #FBBF24 100%);
+  --blend-gradient-duo: linear-gradient(135deg, #0284C7, #38BDF8);
+  --accent-on-photo: #7DD3FC;
+  --hero-img-opacity: 0.34;
+  --shadow-card: 0 12px 30px -18px rgba(2, 6, 23, 0.72);
 }
 
 /* ==========================================================================
@@ -142,12 +142,25 @@
     color: var(--text-primary);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   h1,

@@ -11,10 +11,10 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'cobalt-slate',
-    name: 'Navy Prism',
+    name: 'Obsidian Azure',
     mode: 'Dark',
-    description: 'Deep navy void with cyan, violet & amber blend',
-    swatches: ['#0B1B33', '#8C5DF8', '#28E1F6'],
+    description: 'Deep obsidian slate with sky-azure & sovereign gold',
+    swatches: ['#070C16', '#38BDF8', '#F59E0B'],
   },
   {
     id: 'nordic-daylight',

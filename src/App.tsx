@@ -9,6 +9,7 @@ import {Navbar} from './components/Navbar';
 import {HeroSection} from './components/HeroSection';
 import {AboutSection} from './components/AboutSection';
 import {ServicesSection} from './components/ServicesSection';
+import {TrainingSection} from './components/TrainingSection';
 import {SolutionsAndWhySection} from './components/SolutionsAndWhySection';
 import {ProjectsSection} from './components/ProjectsSection';
 import {ProcessSection} from './components/ProcessSection';
@@ -32,6 +33,7 @@ const SECTIONS: SectionId[] = [
   'hero',
   'about',
   'services',
+  'training',
   'why-us',
   'projects',
   'process',
@@ -155,6 +157,11 @@ export default function App() {
             lang={activeLanguage}
             onLearnMore={(service) => setSelectedServiceId(service.id)}
             onRequestServiceQuote={(serviceTitle) => scrollToSection('contact', serviceTitle)}
+          />
+
+          <TrainingSection
+            lang={activeLanguage}
+            onBookTeamTraining={(serviceTitle) => scrollToSection('contact', serviceTitle)}
           />
 
           <SolutionsAndWhySection

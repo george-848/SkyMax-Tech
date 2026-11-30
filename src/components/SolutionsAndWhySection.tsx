@@ -82,13 +82,13 @@ export function SolutionsAndWhySection({onDiscussSolution, lang}: SolutionsAndWh
             </div>
           </Reveal>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 text-left">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 text-left">
             {whyChooseUs.map((item, idx) => {
               const Icon = TRUST_ICONS[idx] ?? ShieldCheck;
               return (
                 <StaggerCard key={item.title} index={idx} className="flex">
                   <div
-                    className="w-full relative overflow-hidden p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] hover:-translate-y-1 transition-all duration-200 group"
+                    className="w-full relative overflow-hidden p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] hover:-translate-y-1 transition-all duration-200 group"
                     style={{boxShadow: 'var(--shadow-card)'}}
                   >
                     <div
@@ -98,18 +98,18 @@ export function SolutionsAndWhySection({onDiscussSolution, lang}: SolutionsAndWh
                         background: 'var(--blend-gradient)',
                       }}
                     />
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)] group-hover:scale-105 transition-all duration-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)] group-hover:scale-105 transition-all duration-200">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors tabular-nums">
+                      <h3 className="flex-1 text-left text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors leading-snug">
+                        {item.title}
+                      </h3>
+                      <span className="font-mono text-xs font-bold text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors tabular-nums shrink-0">
                         {String(idx + 1).padStart(2, '0')}.
                       </span>
                     </div>
-                    <h3 className="mt-4 text-base sm:text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <p className="mt-2.5 text-[13px] sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       {item.description}
                     </p>
                   </div>

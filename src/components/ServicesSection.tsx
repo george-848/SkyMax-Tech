@@ -61,8 +61,8 @@ export function ServicesSection({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <Reveal className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 space-y-3">
-          <div className="inline-flex items-center justify-center gap-2">
+        <Reveal className="max-w-2xl text-left mb-10 sm:mb-14 space-y-3">
+          <div className="inline-flex items-center gap-2">
             <Layers className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.18em] uppercase text-[var(--accent)]">
               {servicesSection.eyebrow}

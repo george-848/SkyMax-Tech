@@ -15,6 +15,7 @@ const NAV_IDS: SectionId[] = [
   'hero',
   'about',
   'services',
+  'training',
   'why-us',
   'projects',
   'process',
@@ -117,13 +118,19 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
                     e.preventDefault();
                     handleNav(id);
                   }}
-                  className={`px-2 xl:px-3 py-1.5 rounded-lg text-[12.5px] xl:text-[13px] font-semibold tracking-wide transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  className={`relative px-1.5 xl:px-2.5 py-1.5 text-[12px] xl:text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md ${
                     isActive
-                      ? 'text-[var(--accent)] bg-[var(--accent-soft)] border border-[var(--accent-border)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] border border-transparent'
+                      ? 'text-[var(--accent)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {t[id]}
+                  <span>{t[id]}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent)]"
+                    />
+                  )}
                 </a>
               );
             })}

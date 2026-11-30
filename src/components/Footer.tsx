@@ -23,6 +23,7 @@ const FOOTER_LINK_IDS: SectionId[] = [
   'hero',
   'about',
   'services',
+  'training',
   'why-us',
   'projects',
   'process',

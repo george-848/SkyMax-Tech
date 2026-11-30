@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Engineering Course - Get Skills Network</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" data-type="module">
+        const { useState } = React;
+        const Icon = ({ name, size = 24, className = "" }) => {
+            const iconRef = React.useRef(null);
+            React.useEffect(() => {
+                if (iconRef.current && window.lucide) {
+                    window.lucide.createIcons({ icons: { [name]: window.lucide[name] }, nameAttr: 'data-lucide' });
+                }
+            }, [name]);
+            return <i ref={iconRef} data-lucide={name} className={className} style={{width: size, height: size}}></i>;
+        };
+
+        function App() {
+            const [activeTab, setActiveTab] = useState('overview');
+            const [expandedItems, setExpandedItems] = useState({});
+            const toggleExpanded = (id) => setExpandedItems(prev => ({ ...prev, [id]: !prev[id] }));
+
+            const modules = [
+                {
+                    week: '1-2', title: 'Linux Fundamentals', icon: 'terminal',
+                    topics: ['Linux navigation & file management', 'Users, permissions & security', 'Shell scripting & automation', 'Package management', 'Process management'],
+                    labs: ['Build system monitoring script', 'Automate log cleanup', 'User management system'],
+                    skills: 'Master the Linux command line - foundation for all cloud work'
+                },
+                {
+                    week: '3', title: 'Networking Basics', icon: 'network',
+                    topics: ['TCP/IP & subnets (CIDR)', 'DNS & name resolution', 'HTTP/HTTPS & SSL/TLS', 'Load balancing concepts', 'Network troubleshooting'],
+                    labs: ['Design 3-tier network', 'Configure SSL certificates', 'Troubleshoot connectivity'],
+                    skills: 'Understand networking fundamentals critical for cloud architecture'
+                },
+                {
+                    week: '4', title: 'AWS Fundamentals', icon: 'cloud',
+                    topics: ['Cloud computing concepts', 'AWS global infrastructure', 'IAM users, groups, roles', 'AWS CLI & console', 'Billing & cost management'],
+                    labs: ['Set up AWS account', 'Create IAM structure', 'Configure billing alerts'],
+                    skills: 'Navigate AWS confidently and manage identity & access'
+                },
+                {
+                    week: '5-6', title: 'EC2 & Auto Scaling', icon: 'server',
+                    topics: ['EC2 instance types & pricing', 'EBS volumes & snapshots', 'Application Load Balancer', 'Auto Scaling Groups', 'CloudWatch monitoring'],
+                    labs: ['Launch web server on EC2', 'Build auto-scaling architecture', 'Implement health checks'],
+                    skills: 'Deploy and scale compute infrastructure automatically'
+                },
+                {
+                    week: '7', title: 'Storage & Databases', icon: 'database',
+                    topics: ['S3 buckets & lifecycle policies', 'RDS (MySQL/PostgreSQL)', 'Multi-AZ & Read Replicas', 'DynamoDB basics', 'Backup strategies'],
+                    labs: ['Host static website on S3', 'Deploy RDS with replication', 'Build DynamoDB app'],
+                    skills: 'Choose and implement the right storage solution for your needs'
+                },
+                {
+                    week: '8', title: 'VPC & Networking', icon: 'globe',
+                    topics: ['VPC design & subnets', 'Internet Gateway & NAT', 'Security Groups & NACLs', 'Route 53 DNS', 'CloudFront CDN'],
+                    labs: ['Build production VPC', 'Multi-tier network architecture', 'Configure DNS & CDN'],
+                    skills: 'Design secure, scalable network architectures in AWS'
+                },
+                {
+                    week: '9', title: 'Security & Compliance', icon: 'shield',
+                    topics: ['IAM policies & roles deep dive', 'KMS encryption', 'CloudTrail & Config', 'GuardDuty threat detection', 'Security best practices'],
+                    labs: ['Implement encryption', 'Set up audit logging', 'Configure threat detection'],
+                    skills: 'Secure cloud environments and meet compliance requirements'
+                },
+                {
+                    week: '10', title: 'Infrastructure as Code - CloudFormation', icon: 'file-code',
+                    topics: ['IaC concepts & benefits', 'CloudFormation templates (YAML)', 'Parameters & outputs', 'Nested stacks', 'Change sets & rollback'],
+                    labs: ['Create VPC template', 'Build modular infrastructure', 'Manage stack updates'],
+                    skills: 'Write infrastructure as code for repeatable deployments'
+                },
+                {
+                    week: '11', title: 'Infrastructure as Code - Terraform', icon: 'box',
+                    topics: ['Terraform vs CloudFormation', 'HCL syntax & workflow', 'State management (S3/DynamoDB)', 'Modules & reusability', 'Multi-environment strategy'],
+                    labs: ['Deploy with Terraform', 'Build reusable modules', 'Manage remote state'],
+                    skills: 'Use Terraform for cloud-agnostic infrastructure management'
+                },
+                {
+                    week: '12', title: 'Configuration Management', icon: 'settings',
+                    topics: ['AWS Systems Manager', 'Parameter Store for secrets', 'Patch management', 'Golden AMI patterns', 'Packer for AMI building'],
+                    labs: ['Automate server config', 'Build golden AMIs', 'Implement AMI factory'],
+                    skills: 'Automate configuration and maintain immutable infrastructure'
+                },
+                {
+                    week: '13', title: 'CI/CD Fundamentals', icon: 'git-branch',
+                    topics: ['DevOps principles', 'Git workflow & branching', 'CI/CD pipeline stages', 'Testing strategies', 'Deployment strategies (blue-green, canary)'],
+                    labs: ['Set up Git workflow', 'Design CI/CD pipeline', 'Implement automated testing'],
+                    skills: 'Understand modern DevOps practices and automation'
+                },
+                {
+                    week: '14-15', title: 'AWS CI/CD Pipeline', icon: 'workflow',
+                    topics: ['CodeCommit & GitHub', 'CodeBuild (build & test)', 'CodeDeploy (deployment)', 'CodePipeline (orchestration)', 'Blue-green deployments'],
+                    labs: ['Create build pipeline', 'Automated deployments', 'Multi-environment pipeline with approvals'],
+                    skills: 'Build complete automated deployment pipelines on AWS'
+                },
+                {
+                    week: '16', title: 'Docker for CI/CD', icon: 'package',
+                    topics: ['Containerization basics', 'Dockerfile essentials', 'ECR (container registry)', 'ECS & Fargate deployment', 'Containers in CI/CD pipelines'],
+                    labs: ['Containerize application', 'Push to ECR', 'Deploy containers with ECS', 'Add containers to pipeline'],
+                    skills: 'Use Docker in CI/CD workflows for consistent deployments',
+                    note: 'Focus on Docker as a deployment tool, not deep container architecture'
+                }
+            ];
+
+            const careerPaths = [
+                { role: 'Cloud Engineer', salary: '$80K - $130K', desc: 'Build and manage cloud infrastructure', skills: ['EC2/ECS', 'VPC', 'IaC', 'Monitoring'] },
+                { role: 'DevOps Engineer', salary: '$85K - $140K', desc: 'Automate deployment pipelines', skills: ['CI/CD', 'Docker', 'Terraform', 'Git'] },
+                { role: 'Solutions Architect', salary: '$120K - $180K', desc: 'Design scalable architectures', skills: ['AWS Services', 'Architecture patterns', 'Cost optimization'] },
+                { role: 'Site Reliability Engineer', salary: '$95K - $160K', desc: 'Ensure high availability', skills: ['Automation', 'Monitoring', 'Incident response'] }
+            ];
+
+            const certPaths = [
+                {
+                    name: 'Solutions Architect Associate',
+                    recommended: true,
+                    desc: 'Most popular AWS certification - proves you can design and deploy scalable systems',
+                    focus: 'Architecture, infrastructure, best practices',
+                    jobs: 'Cloud Engineer, Solutions Architect, Cloud Consultant',
+                    salary: '$85K - $130K average'
+                },
+                {
+                    name: 'Developer Associate',
+                    recommended: false,
+                    desc: 'Developer-focused certification - proves you can build and deploy applications on AWS',
+                    focus: 'Development, deployment, CI/CD, debugging',
+                    jobs: 'DevOps Engineer, Cloud Developer, Automation Engineer',
+                    salary: '$85K - $140K average'
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+                    <div className="bg-black bg-opacity-40 backdrop-blur-sm border-b border-blue-500">
+                        <div className="max-w-7xl mx-auto px-6 py-8">
+                            <div className="flex items-center gap-4">
+                                <Icon name="cloud" size={48} className="text-cyan-400" />
+                                <div>
+                                    <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                                        AWS Cloud Engineering Course
+                                    </h1>
+                                    <p className="text-blue-200 mt-2">Linux → AWS → Infrastructure as Code → CI/CD</p>
+                                    <div className="flex gap-4 mt-2 text-sm">
+                                        <span className="px-3 py-1 bg-cyan-600 rounded-full">3-4 Months</span>
+                                        <span className="px-3 py-1 bg-blue-600 rounded-full">16 Weeks</span>
+                                        <span className="px-3 py-1 bg-purple-600 rounded-full">Part-Time</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-black bg-opacity-30 backdrop-blur-sm sticky top-0 z-10 border-b border-blue-800">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="flex gap-2 overflow-x-auto">
+                                {[
+                                    { id: 'overview', label: 'Overview', icon: 'info' },
+                                    { id: 'curriculum', label: 'Curriculum', icon: 'book-open' },
+                                    { id: 'certification', label: 'Certification', icon: 'award' },
+                                    { id: 'careers', label: 'Careers', icon: 'briefcase' },
+                                    { id: 'details', label: 'Course Details', icon: 'list' }
+                                ].map(tab => (
+                                    <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+                                        className={`flex items-center gap-2 px-6 py-4 font-semibold transition-all whitespace-nowrap ${
+                                            activeTab === tab.id ? 'bg-blue-600 text-white border-b-4 border-cyan-400' : 'text-blue-200 hover:bg-blue-900 hover:bg-opacity-50'}`}>
+                                        <Icon name={tab.icon} size={20} />
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="max-w-7xl mx-auto px-6 py-12">
+                        {activeTab === 'overview' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="bg-gradient-to-r from-blue-900 to-cyan-900 p-8 rounded-2xl border border-blue-500 shadow-2xl">
+                                    <h2 className="text-3xl font-bold mb-4">Master AWS Cloud Engineering in 3-4 Months</h2>
+                                    <p className="text-xl text-blue-100 mb-6">
+                                        Comprehensive hands-on training from Linux fundamentals through automated CI/CD pipelines. 
+                                        Build production-ready skills and prepare for AWS certification.
+                                    </p>
+                                    <div className="grid md:grid-cols-3 gap-6">
+                                        {[
+                                            { icon: 'terminal', title: 'Linux Foundation', desc: 'Master the command line and scripting' },
+                                            { icon: 'cloud', title: 'AWS Services', desc: 'EC2, S3, RDS, VPC & 30+ services' },
+                                            { icon: 'workflow', title: 'DevOps Automation', desc: 'IaC, CI/CD, and Docker deployment' }
+                                        ].map((item, i) => (
+                                            <div key={i} className="bg-black bg-opacity-40 p-6 rounded-xl border border-cyan-700">
+                                                <Icon name={item.icon} size={48} className="text-cyan-400 mb-3" />
+                                                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                                                <p className="text-blue-200">{item.desc}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div className="bg-blue-900 bg-opacity-40 p-8 rounded-2xl border border-blue-600">
+                                        <Icon name="check-circle" size={48} className="text-green-400 mb-4" />
+                                        <h3 className="text-2xl font-bold mb-4">What You'll Learn</h3>
+                                        <ul className="space-y-3 text-blue-100">
+                                            {[
+                                                'Linux administration and shell scripting',
+                                                'AWS core services (30+ services covered)',
+                                                'Infrastructure as Code (CloudFormation & Terraform)',
+                                                'CI/CD pipelines with AWS DevOps tools',
+                                                'Docker for deployments (practical focus)',
+                                                'Production-grade cloud architectures',
+                                                'Security and compliance best practices'
+                                            ].map((item, i) => (
+                                                <li key={i} className="flex items-start gap-3">
+                                                    <Icon name="chevron-right" size={20} className="text-cyan-400 flex-shrink-0 mt-1" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-cyan-900 bg-opacity-40 p-8 rounded-2xl border border-cyan-600">
+                                        <Icon name="target" size={48} className="text-yellow-400 mb-4" />
+                                        <h3 className="text-2xl font-bold mb-4">Program Outcomes</h3>
+                                        <ul className="space-y-3 text-blue-100">
+                                            {[
+                                                'Deploy and manage production AWS infrastructure',
+                                                'Write infrastructure as code with Terraform',
+                                                'Build automated CI/CD pipelines',
+                                                'Prepare for AWS certification exam',
+                                                'Portfolio of 15+ hands-on projects',
+                                                'Job-ready skills for $80K-$130K roles',
+                                                'Confidence to work in cloud teams'
+                                            ].map((item, i) => (
+                                                <li key={i} className="flex items-start gap-3">
+                                                    <Icon name="star" size={20} className="text-yellow-400 flex-shrink-0 mt-1" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div className="bg-gradient-to-r from-purple-900 to-blue-900 p-8 rounded-2xl border border-purple-500">
+                                    <h3 className="text-2xl font-bold mb-4 text-center">Course Highlights</h3>
+                                    <div className="grid md:grid-cols-4 gap-4">
+                                        {[
+                                            { num: '16', label: 'Weeks', desc: '3-4 months total' },
+                                            { num: '13', label: 'Modules', desc: 'Comprehensive curriculum' },
+                                            { num: '40+', label: 'Labs', desc: 'Hands-on practice' },
+                                            { num: '1', label: 'AWS Cert', desc: 'Solutions Architect or Developer' }
+                                        ].map((stat, i) => (
+                                            <div key={i} className="bg-black bg-opacity-30 p-4 rounded-lg text-center">
+                                                <div className="text-4xl font-bold text-cyan-400 mb-1">{stat.num}</div>
+                                                <div className="font-bold text-white">{stat.label}</div>
+                                                <div className="text-sm text-blue-200">{stat.desc}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="bg-yellow-900 bg-opacity-40 p-6 rounded-2xl border-l-4 border-yellow-500">
+                                    <div className="flex items-start gap-3">
+                                        <Icon name="info" size={24} className="text-yellow-400 flex-shrink-0 mt-1" />
+                                        <div>
+                                            <h4 className="font-bold text-yellow-200 mb-2">Docker Note</h4>
+                                            <p className="text-yellow-100">
+                                                We teach Docker in the context of CI/CD pipelines - how to containerize applications for deployment. 
+                                                This is a practical, deployment-focused approach rather than deep container architecture. 
+                                                You'll learn enough Docker to use it effectively in your CI/CD workflows.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'curriculum' && (
+                            <div className="space-y-6 animate-fadeIn">
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl font-bold mb-3">16-Week Curriculum Breakdown</h2>
+                                    <p className="text-blue-200 text-lg">From Linux basics to production CI/CD pipelines</p>
+                                </div>
+
+                                {modules.map((module, idx) => (
+                                    <div key={idx} className="bg-slate-800 rounded-2xl border-2 border-slate-700 hover:border-blue-500 transition-all overflow-hidden">
+                                        <div className="bg-gradient-to-r from-blue-700 to-cyan-700 p-6">
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-4">
+                                                    <Icon name={module.icon} size={40} />
+                                                    <div>
+                                                        <div className="text-sm opacity-90">Week {module.week}</div>
+                                                        <h3 className="text-2xl font-bold">{module.title}</h3>
+                                                    </div>
+                                                </div>
+                                                <button onClick={() => toggleExpanded(`module-${idx}`)} className="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-lg flex items-center gap-2">
+                                                    <span className="text-sm font-semibold">Details</span>
+                                                    <Icon name="chevron-down" size={20} className={`transition-transform ${expandedItems[`module-${idx}`] ? 'rotate-180' : ''}`} />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {expandedItems[`module-${idx}`] && (
+                                            <div className="p-6 bg-slate-900 bg-opacity-50">
+                                                <div className="mb-4">
+                                                    <div className="text-cyan-400 font-bold mb-2">What You'll Learn:</div>
+                                                    <div className="grid md:grid-cols-2 gap-2">
+                                                        {module.topics.map((topic, i) => (
+                                                            <div key={i} className="flex items-start gap-2 text-blue-100 text-sm">
+                                                                <Icon name="check" size={16} className="text-green-400 flex-shrink-0 mt-1" />
+                                                                <span>{topic}</span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+
+                                                <div className="mb-4">
+                                                    <div className="text-cyan-400 font-bold mb-2">Hands-On Labs:</div>
+                                                    <div className="space-y-1">
+                                                        {module.labs.map((lab, i) => (
+                                                            <div key={i} className="flex items-center gap-2 text-blue-100 text-sm">
+                                                                <Icon name="flask-conical" size={16} className="text-purple-400" />
+                                                                <span>{lab}</span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+
+                                                <div className="bg-blue-900 bg-opacity-30 p-4 rounded-lg">
+                                                    <div className="text-green-300 font-bold mb-1">Skills You'll Gain:</div>
+                                                    <p className="text-blue-100 text-sm">{module.skills}</p>
+                                                </div>
+
+                                                {module.note && (
+                                                    <div className="mt-4 bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-4">
+                                                        <div className="flex items-start gap-2">
+                                                            <Icon name="info" size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                                                            <p className="text-yellow-100 text-sm">{module.note}</p>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+
+                                <div className="bg-gradient-to-r from-green-900 to-blue-900 p-8 rounded-2xl border border-green-500">
+                                    <h3 className="text-2xl font-bold mb-4 text-center">Learning Philosophy</h3>
+                                    <div className="grid md:grid-cols-3 gap-6">
+                                        {[
+                                            { icon: 'lightbulb', title: 'Learn by Doing', desc: 'Every concept reinforced with hands-on labs. Build real infrastructure from day one.' },
+                                            { icon: 'layers', title: 'Progressive Complexity', desc: 'Start with Linux basics, build to advanced CI/CD. Each module builds on previous knowledge.' },
+                                            { icon: 'users', title: 'Real-World Focus', desc: 'Learn patterns and practices used in production. Not just theory - actual job skills.' }
+                                        ].map((item, i) => (
+                                            <div key={i} className="bg-black bg-opacity-30 p-6 rounded-lg">
+                                                <Icon name={item.icon} size={40} className="text-green-400 mb-3" />
+                                                <h4 className="font-bold text-green-300 mb-2">{item.title}</h4>
+                                                <p className="text-blue-100 text-sm">{item.desc}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'certification' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl font-bold mb-3">AWS Certification Preparation</h2>
+                                    <p className="text-blue-200 text-lg">Choose your certification path</p>
+                                </div>
+
+                                <div className="bg-yellow-900 bg-opacity-30 border-2 border-yellow-500 p-6 rounded-2xl mb-6">
+                                    <div className="flex items-start gap-3">
+                                        <Icon name="info" size={32} className="text-yellow-400 flex-shrink-0" />
+                                        <div>
+                                            <h3 className="text-xl font-bold text-yellow-200 mb-2">Certification Options</h3>
+                                            <p className="text-yellow-100">
+                                                This course prepares you for ONE AWS Associate-level certification of your choice. 
+                                                Select either Solutions Architect Associate or Developer Associate based on your career goals. 
+                                                Certification exam vouchers are NOT included - you purchase directly from AWS.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {certPaths.map((cert, idx) => (
+                                    <div key={idx} className={`rounded-2xl border-2 overflow-hidden ${
+                                        cert.recommended 
+                                            ? 'bg-gradient-to-r from-blue-900 to-cyan-900 border-cyan-400 shadow-2xl' 
+                                            : 'bg-slate-800 border-slate-700'
+                                    }`}>
+                                        <div className="p-8">
+                                            <div className="flex items-start justify-between mb-4">
+                                                <div className="flex-1">
+                                                    <div className="flex items-center gap-3 mb-2">
+                                                        <Icon name="award" size={40} className={cert.recommended ? 'text-yellow-400' : 'text-blue-400'} />
+                                                        <div>
+                                                            <h3 className="text-2xl font-bold">{cert.name}</h3>
+                                                            {cert.recommended && (
+                                                                <span className="inline-block bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-bold mt-1">
+                                                                    ⭐ MOST POPULAR
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                    <p className="text-blue-100 text-lg mb-4">{cert.desc}</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="grid md:grid-cols-2 gap-6">
+                                                <div className="space-y-4">
+                                                    <div className="bg-black bg-opacity-30 p-4 rounded-lg">
+                                                        <div className="text-cyan-300 font-bold mb-2 flex items-center gap-2">
+                                                            <Icon name="target" size={20} />
+                                                            Exam Focus
+                                                        </div>
+                                                        <p className="text-blue-100">{cert.focus}</p>
+                                                    </div>
+
+                                                    <div className="bg-black bg-opacity-30 p-4 rounded-lg">
+                                                        <div className="text-cyan-300 font-bold mb-2 flex items-center gap-2">
+                                                            <Icon name="briefcase" size={20} />
+                                                            Target Jobs
+                                                        </div>
+                                                        <p className="text-blue-100">{cert.jobs}</p>
+                                                    </div>
+                                                </div>
+
+                                                <div className="bg-black bg-opacity-30 p-4 rounded-lg">
+                                                    <div className="text-cyan-300 font-bold mb-2 flex items-center gap-2">
+                                                        <Icon name="dollar-sign" size={20} />
+                                                        Salary Range
+                                                    </div>
+                                                    <p className="text-2xl font-bold text-green-400 mb-2">{cert.salary}</p>
+                                                    <p className="text-sm text-blue-200">With certification and this course completed</p>
+                                                </div>
+                                            </div>
+
+                                            <button onClick={() => toggleExpanded(`cert-${idx}`)} className="w-full mt-4 bg-blue-700 hover:bg-blue-600 p-3 rounded-lg flex items-center justify-between transition-all">
+                                                <span className="font-semibold">Preparation Details</span>
+                                                <Icon name="chevron-down" size={20} className={`transition-transform ${expandedItems[`cert-${idx}`] ? 'rotate-180' : ''}`} />
+                                            </button>
+
+                                            {expandedItems[`cert-${idx}`] && (
+                                                <div className="mt-4 bg-black bg-opacity-40 p-6 rounded-lg space-y-4">
+                                                    <div>
+                                                        <h4 className="font-bold text-cyan-300 mb-2">What We Cover:</h4>
+                                                        <ul className="space-y-2">
+                                                            {idx === 0 ? [
+                                                                'Designing resilient architectures',
+                                                                'High-performing architectures', 
+                                                                'Secure applications and architectures',
+                                                                'Cost-optimized architectures',
+                                                                'All AWS services on the exam blueprint'
+                                                            ] : [
+                                                                'Development with AWS services',
+                                                                'Security and deployment',
+                                                                'Refactoring and optimization',
+                                                                'Monitoring and troubleshooting',
+                                                                'CI/CD and developer tools'
+                                                            ].map((item, i) => (
+                                                                <li key={i} className="flex items-start gap-2 text-blue-100">
+                                                                    <Icon name="check" size={16} className="text-green-400 flex-shrink-0 mt-1" />
+                                                                    <span>{item}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+
+                                                    <div>
+                                                        <h4 className="font-bold text-cyan-300 mb-2">Exam Details:</h4>
+                                                        <div className="grid md:grid-cols-3 gap-4 text-sm">
+                                                            <div className="bg-blue-900 bg-opacity-30 p-3 rounded">
+                                                                <div className="text-blue-300 font-semibold">Format</div>
+                                                                <div className="text-white">65 questions, 130 minutes</div>
+                                                            </div>
+                                                            <div className="bg-blue-900 bg-opacity-30 p-3 rounded">
+                                                                <div className="text-blue-300 font-semibold">Cost</div>
+                                                                <div className="text-white">$150 USD (you purchase)</div>
+                                                            </div>
+                                                            <div className="bg-blue-900 bg-opacity-30 p-3 rounded">
+                                                                <div className="text-blue-300 font-semibold">Validity</div>
+                                                                <div className="text-white">3 years</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div>
+                                                        <h4 className="font-bold text-cyan-300 mb-2">Study Resources Provided:</h4>
+                                                        <ul className="space-y-1 text-blue-100 text-sm">
+                                                            {['Practice exam questions', 'Exam preparation guide', 'Domain-specific review sessions', 'Study tips and strategies'].map((item, i) => (
+                                                                <li key={i} className="flex items-center gap-2">
+                                                                    <Icon name="book-open" size={14} className="text-purple-400" />
+                                                                    <span>{item}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+
+                                <div className="bg-slate-800 p-8 rounded-2xl border border-blue-500">
+                                    <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                                        <Icon name="help-circle" size={32} className="text-cyan-400" />
+                                        Which Certification Should I Choose?
+                                    </h3>
+
+                                    <div className="space-y-4">
+                                        <button onClick={() => toggleExpanded('choose-arch')} className="w-full bg-blue-900 bg-opacity-40 p-4 rounded-lg text-left flex items-center justify-between hover:bg-opacity-60 transition-all">
+                                            <span className="font-semibold">Choose Solutions Architect Associate if...</span>
+                                            <Icon name="chevron-down" size={20} className={`transition-transform ${expandedItems['choose-arch'] ? 'rotate-180' : ''}`} />
+                                        </button>
+                                        {expandedItems['choose-arch'] && (
+                                            <div className="bg-black bg-opacity-40 p-4 rounded-lg">
+                                                <ul className="space-y-2 text-blue-100">
+                                                    {[
+                                                        'You want to design and architect cloud systems',
+                                                        'You\'re interested in infrastructure and architecture',
+                                                        'You want the most recognized AWS certification',
+                                                        'You\'re targeting Cloud Engineer or Solutions Architect roles',
+                                                        'You prefer working with infrastructure over application code'
+                                                    ].map((item, i) => (
+                                                        <li key={i} className="flex items-start gap-2">
+                                                            <Icon name="check-circle" size={20} className="text-green-400 flex-shrink-0" />
+                                                            <span>{item}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        <button onClick={() => toggleExpanded('choose-dev')} className="w-full bg-blue-900 bg-opacity-40 p-4 rounded-lg text-left flex items-center justify-between hover:bg-opacity-60 transition-all">
+                                            <span className="font-semibold">Choose Developer Associate if...</span>
+                                            <Icon name="chevron-down" size={20} className={`transition-transform ${expandedItems['choose-dev'] ? 'rotate-180' : ''}`} />
+                                        </button>
+                                        {expandedItems['choose-dev'] && (
+                                            <div className="bg-black bg-opacity-40 p-4 rounded-lg">
+                                                <ul className="space-y-2 text-blue-100">
+                                                    {[
+                                                        'You want to focus on DevOps and automation',
+                                                        'You\'re interested in CI/CD and deployment pipelines',
+                                                        'You come from a development background',
+                                                        'You\'re targeting DevOps Engineer roles',
+                                                        'You prefer working with code and automation tools'
+                                                    ].map((item, i) => (
+                                                        <li key={i} className="flex items-start gap-2">
+                                                            <Icon name="check-circle" size={20} className="text-green-400 flex-shrink-0" />
+                                                            <span>{item}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        <div className="bg-cyan-900 bg-opacity-30 p-4 rounded-lg mt-4">
+                                            <p className="text-cyan-100">
+                                                <strong>Note:</strong> Both certifications are equally valuable and lead to similar salary ranges. 
+                                                Most students choose Solutions Architect Associate as it's the most popular and widely recognized. 
+                                                You can always earn additional certifications later!
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'careers' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl font-bold mb-3">Career Opportunities</h2>
+                                    <p className="text-blue-200 text-lg">Where this course can take you</p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {careerPaths.map((career, idx) => (
+                                        <div key={idx} className="bg-slate-800 rounded-2xl border-2 border-slate-700 hover:border-cyan-500 transition-all p-6">
+                                            <div className="flex items-start justify-between mb-4">
+                                                <div>
+                                                    <h3 className="text-2xl font-bold text-cyan-400 mb-2">{career.role}</h3>
+                                                    <p className="text-blue-200 mb-2">{career.desc}</p>
+                                                    <div className="text-2xl font-bold text-green-400">{career.salary}</div>
+                                                </div>
+                                                <Icon name="briefcase" size={40} className="text-blue-400" />
+                                            </div>
+                                            <div className="border-t border-slate-600 pt-4">
+                                                <div className="text-sm text-blue-300 font-semibold mb-2">Key Skills:</div>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {career.skills.map((skill, i) => (
+                                                        <span key={i} className="px-3 py-1 bg-blue-900 bg-opacity-50 rounded-full text-sm text-blue-100">
+                                                            {skill}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="bg-gradient-to-r from-green-900 to-blue-900 p-8 rounded-2xl border border-green-500">
+                                    <h3 className="text-2xl font-bold mb-6 text-center">Career Progression Timeline</h3>
+                                    <div className="space-y-4">
+                                        {[
+                                            { time: 'Month 0-3', role: 'Complete Course', salary: '→ Learning', desc: 'Master AWS, IaC, and CI/CD' },
+                                            { time: 'Month 4-6', role: 'Junior Cloud Engineer', salary: '$60K - $80K', desc: 'First cloud role, gaining experience' },
+                                            { time: 'Year 1-2', role: 'Cloud Engineer', salary: '$80K - $120K', desc: 'Building and managing infrastructure' },
+                                            { time: 'Year 2-4', role: 'Senior Cloud Engineer', salary: '$110K - $150K', desc: 'Leading projects, mentoring others' },
+                                            { time: 'Year 4+', role: 'Cloud Architect / Manager', salary: '$120K - $180K+', desc: 'Designing systems, setting strategy' }
+                                        ].map((stage, i) => (
+                                            <div key={i} className="bg-black bg-opacity-30 p-4 rounded-lg">
+                                                <div className="flex items-center justify-between mb-2">
+                                                    <div className="font-bold text-cyan-400">{stage.time}</div>
+                                                    <div className="font-bold text-green-400">{stage.salary}</div>
+                                                </div>
+                                                <div className="text-xl font-bold text-white mb-1">{stage.role}</div>
+                                                <div className="text-sm text-blue-200">{stage.desc}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="bg-blue-900 bg-opacity-40 p-8 rounded-2xl border border-blue-600">
+                                    <h3 className="text-2xl font-bold mb-4">Market Demand</h3>
+                                    <div className="grid md:grid-cols-3 gap-6">
+                                        {[
+                                            { stat: '200K+', label: 'Open Positions', desc: 'Cloud jobs available globally' },
+                                            { stat: '94%', label: 'Adoption', desc: 'Enterprises using cloud' },
+                                            { stat: '20%+', label: 'Growth', desc: 'Annual market expansion' }
+                                        ].map((item, i) => (
+                                            <div key={i} className="text-center">
+                                                <div className="text-4xl font-bold text-cyan-400 mb-2">{item.stat}</div>
+                                                <div className="font-bold text-white mb-1">{item.label}</div>
+                                                <div className="text-sm text-blue-200">{item.desc}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'details' && (
+                            <div className="space-y-8 animate-fadeIn">
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl font-bold mb-3">Course Details</h2>
+                                    <p className="text-blue-200 text-lg">Everything you need to know</p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div className="bg-slate-800 p-6 rounded-2xl border border-blue-600">
+                                        <Icon name="calendar" size={40} className="text-cyan-400 mb-4" />
+                                        <h3 className="text-xl font-bold mb-4">Format & Schedule</h3>
+                                        <ul className="space-y-3 text-blue-100">
+                                            <li className="flex items-start gap-3">
+                                                <Icon name="clock" size={20} className="text-green-400 flex-shrink-0 mt-0.5" />
+                                                <span><strong>Duration:</strong> 16 weeks (3-4 months)</span>
+                                            </li>
+                                            <li className="flex items-start gap-3">
+                                                <Icon name="clock" size={20} className="text-green-400 flex-shrink-0 mt-0.5" />
+                                                <span><strong>Time Commitment:</strong> 15-20 hours per week</span>
+                                            </li>
+                                            <li className="flex items-start gap-3">
+                                                <Icon name="clock" size={20} className="text-green-400 flex-shrink-0 mt-0.5" />
+                                                <span><strong>Format:</strong> Part-time, evenings/weekends</span>
+                                            </li>
+                                            <li className="flex items-start gap-3">
+                                                <Icon name="clock" size={20} className="text-green-400 flex-shrink-0 mt-0.5" />
+                                                <span><strong>Delivery:</strong> Online with live sessions</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-slate-800 p-6 rounded-2xl border border-blue-600">
+                                        <Icon name="check-square" size={40} className="text-cyan-400 mb-4" />
+                                        <h3 className="text-xl font-bold mb-4">Prerequisites</h3>
+                                        <div className="space-y-3 text-blue-100">
+                                            <div>
+                                                <div className="font-bold text-green-400 mb-2">Required:</div>
+                                                <ul className="space-y-1 ml-4">
+                                                    <li>• Basic computer skills</li>
+                                                    <li>• Comfortable with command line</li>
+                                                    <li>• Willingness to learn</li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <div className="font-bold text-yellow-400 mb-2">Not Required:</div>
+                                                <ul className="space-y-1 ml-4">
+                                                    <li>• Previous IT experience</li>
+                                                    <li>• Programming knowledge</li>
+                                                    <li>• AWS experience</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-slate-800 p-6 rounded-2xl border border-blue-600">
+                                        <Icon name="package" size={40} className="text-cyan-400 mb-4" />
+                                        <h3 className="text-xl font-bold mb-4">What's Included</h3>
+                                        <ul className="space-y-2 text-blue-100">
+                                            {[
+                                                'All course materials and lectures',
+                                                '40+ hands-on labs',
+                                                'Real-world projects',
+                                                'AWS free tier guidance',
+                                                'Instructor office hours',
+                                                'Learning management system access',
+                                                'Certification exam preparation',
+                                                'Career guidance and resume review'
+                                            ].map((item, i) => (
+                                                <li key={i} className="flex items-start gap-2">
+                                                    <Icon name="check" size={16} className="text-green-400 flex-shrink-0 mt-1" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-slate-800 p-6 rounded-2xl border border-blue-600">
+                                        <Icon name="x-circle" size={40} className="text-red-400 mb-4" />
+                                        <h3 className="text-xl font-bold mb-4">Not Included</h3>
+                                        <ul className="space-y-2 text-blue-100">
+                                            {[
+                                                'AWS certification exam voucher ($150)',
+                                                'AWS service costs (use free tier)',
+                                                'Computer hardware',
+                                                'Additional AWS certifications'
+                                            ].map((item, i) => (
+                                                <li key={i} className="flex items-start gap-2">
+                                                    <Icon name="x" size={16} className="text-red-400 flex-shrink-0 mt-1" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <div className="mt-4 bg-yellow-900 bg-opacity-30 border-l-4 border-yellow-500 p-3">
+                                            <p className="text-sm text-yellow-100">
+                                                <strong>AWS Costs:</strong> You'll create an AWS account and use free tier. 
+                                                With proper management, AWS costs are typically $0-20 during the course.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-gradient-to-r from-purple-900 to-blue-900 p-8 rounded-2xl border border-purple-500">
+                                    <h3 className="text-2xl font-bold mb-6">Frequently Asked Questions</h3>
+                                    <div className="space-y-3">
+                                        {[
+                                            {
+                                                id: 'faq-1',
+                                                q: 'Do I need programming experience?',
+                                                a: 'No! We teach basic scripting from scratch. You\'ll learn Bash and some Python basics as part of the course.'
+                                            },
+                                            {
+                                                id: 'faq-2',
+                                                q: 'Can I work full-time while taking this course?',
+                                                a: 'Yes! The course is designed for working professionals. Classes are evenings/weekends with 15-20 hours/week commitment.'
+                                            },
+                                            {
+                                                id: 'faq-3',
+                                                q: 'How much will AWS cost during the course?',
+                                                a: 'We teach you to use AWS Free Tier. With proper resource management, costs are typically $0-20 total. We provide guidance on cost optimization.'
+                                            },
+                                            {
+                                                id: 'faq-4',
+                                                q: 'Which certification should I choose?',
+                                                a: 'Most students choose Solutions Architect Associate as it\'s the most popular. Choose Developer Associate if you want to focus on DevOps/automation. Both are equally valuable.'
+                                            },
+                                            {
+                                                id: 'faq-5',
+                                                q: 'Will I be job-ready after this course?',
+                                                a: 'Yes! With AWS certification, 40+ labs completed, and a portfolio of projects, you\'ll have the skills employers want for Cloud Engineer roles.'
+                                            },
+                                            {
+                                                id: 'faq-6',
+                                                q: 'Why don\'t you teach Kubernetes?',
+                                                a: 'We focus on ECS/Fargate which is easier to learn and AWS-native. Most jobs don\'t require Kubernetes initially. You can learn it later if needed.'
+                                            }
+                                        ].map(faq => (
+                                            <div key={faq.id}>
+                                                <button onClick={() => toggleExpanded(faq.id)} className="w-full bg-slate-800 p-4 rounded-lg text-left flex items-center justify-between hover:bg-slate-700 transition-all">
+                                                    <span className="font-semibold">{faq.q}</span>
+                                                    <Icon name="chevron-down" size={20} className={`transition-transform ${expandedItems[faq.id] ? 'rotate-180' : ''}`} />
+                                                </button>
+                                                {expandedItems[faq.id] && (
+                                                    <div className="bg-slate-900 p-4 rounded-b-lg text-blue-100 -mt-2">
+                                                        {faq.a}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="bg-black bg-opacity-60 border-t border-blue-800 py-8">
+                        <div className="max-w-7xl mx-auto px-6 text-center">
+                            <p className="text-blue-300 text-lg mb-2">Get Skills Network</p>
+                            <p className="text-blue-400">Transform Your Career with AWS Cloud Engineering</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
