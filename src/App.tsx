@@ -16,7 +16,12 @@ import {ProcessSection} from './components/ProcessSection';
 import {TechExpertiseSection} from './components/TechExpertiseSection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
-import {LegalModal, ProjectDetailModal, ServiceDetailModal} from './components/Modals';
+import {
+  LegalModal,
+  ProjectDetailModal,
+  SaasAppsModal,
+  ServiceDetailModal,
+} from './components/Modals';
 import {WhatsAppFloatingButton} from './components/WhatsAppFloatingButton';
 import {
   DEFAULT_LANGUAGE,
@@ -61,6 +66,7 @@ export default function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
+  const [saasAppsOpen, setSaasAppsOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState<string>(
     I18N[DEFAULT_LANGUAGE].services[0].title
   );
@@ -145,7 +151,7 @@ export default function App() {
             onStartProject={() =>
               scrollToSection('contact', locale.contact.extraServiceOptions.general)
             }
-            onViewProjects={() => scrollToSection('projects')}
+            onViewProjects={() => setSaasAppsOpen(true)}
           />
 
           <AboutSection
@@ -210,6 +216,13 @@ export default function App() {
           lang={activeLanguage}
           docType={legalDoc}
           onClose={() => setLegalDoc(null)}
+        />
+
+        <SaasAppsModal
+          lang={activeLanguage}
+          isOpen={saasAppsOpen}
+          onClose={() => setSaasAppsOpen(false)}
+          onRequestCustomApp={(serviceTitle) => scrollToSection('contact', serviceTitle)}
         />
       </div>
     </MotionConfig>

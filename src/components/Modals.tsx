@@ -1,7 +1,23 @@
 import {useEffect} from 'react';
-import {ArrowRight, Check, MessageCircle, X} from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ExternalLink,
+  Laptop,
+  Layers,
+  MessageCircle,
+  ShoppingCart,
+  X,
+} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {COMPANY_INFO, I18N, LanguageCode, ProjectItem, ServiceItem} from '../data/companyConfig';
+import {
+  COMPANY_INFO,
+  I18N,
+  LanguageCode,
+  ProjectItem,
+  SaasAppItem,
+  ServiceItem,
+} from '../data/companyConfig';
 import {MODERN_EASE} from './MotionPrimitives';
 import {ResilientImage} from './ResilientImage';
 
@@ -382,6 +398,170 @@ export function LegalModal({lang, docType, onClose}: LegalModalProps) {
               >
                 {copy.closeBtn}
               </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+interface SaasAppsModalProps {
+  lang: LanguageCode;
+  isOpen: boolean;
+  onClose: () => void;
+  onRequestCustomApp: (serviceTitle: string) => void;
+}
+
+const SAAS_APP_ICONS: Record<SaasAppItem['iconName'], typeof ShoppingCart> = {
+  pos: ShoppingCart,
+  assets: Laptop,
+};
+
+export function SaasAppsModal({
+  lang,
+  isOpen,
+  onClose,
+  onRequestCustomApp,
+}: SaasAppsModalProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const locale = I18N[lang];
+  const copy = locale.modals;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={prefersReducedMotion ? {opacity: 1} : {opacity: 0}}
+          animate={{opacity: 1}}
+          exit={{opacity: 0}}
+          transition={{duration: 0.18}}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="saas-apps-modal-title"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={
+              prefersReducedMotion ? {opacity: 1, scale: 1} : {opacity: 0, scale: 0.96, y: 12}
+            }
+            animate={{opacity: 1, scale: 1, y: 0}}
+            exit={
+              prefersReducedMotion ? {opacity: 0, scale: 1} : {opacity: 0, scale: 0.96, y: 8}
+            }
+            transition={{duration: 0.22, ease: MODERN_EASE}}
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 bg-[var(--bg-primary)]/95 backdrop-blur-md px-6 py-5 flex items-start justify-between gap-4 border-b border-[var(--border-subtle)]">
+              <div className="text-left">
+                <div className="inline-flex items-center gap-2">
+                  <Layers className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <p className="text-xs font-mono font-bold tracking-[0.14em] uppercase text-[var(--accent)]">
+                    {copy.saasAppsEyebrow}
+                  </p>
+                </div>
+                <h3
+                  id="saas-apps-modal-title"
+                  className="mt-1 text-xl sm:text-2xl font-bold text-[var(--text-primary)]"
+                >
+                  {copy.saasAppsTitle}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                  {copy.saasAppsSubtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={copy.closeSaasAppsAria}
+                className="w-9 h-9 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 sm:p-7 space-y-5 text-left">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {locale.saasApps.map((app) => {
+                  const AppIcon = SAAS_APP_ICONS[app.iconName] ?? Layers;
+                  const cleanHost = app.url.replace(/^https?:\/\//, '');
+                  return (
+                    <article
+                      key={app.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 flex flex-col justify-between hover:border-[var(--accent-border)] transition-all duration-200 group"
+                      style={{boxShadow: 'var(--shadow-card)'}}
+                    >
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)] transition-colors">
+                            <AppIcon className="w-4 h-4" aria-hidden="true" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-mono text-[var(--accent)] font-semibold truncate">
+                              {app.category}
+                            </p>
+                            <h4 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                              {app.name}
+                            </h4>
+                          </div>
+                        </div>
+
+                        <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                          {app.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-[var(--text-muted)] truncate">
+                          {cleanHost}
+                        </span>
+                        <a
+                          href={app.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
+                        >
+                          <span>{copy.openAppSite}</span>
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onRequestCustomApp(locale.services[0].title);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--accent)] hover:text-[var(--accent-contrast)] text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                >
+                  <span>{copy.requestCustomApp}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-5 py-2.5 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
+                >
+                  {copy.closeBtn}
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>

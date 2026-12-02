@@ -84,6 +84,36 @@ export interface ProcessStep {
   outcome: string;
 }
 
+export interface SaasAppItem {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  url: string;
+  iconName: 'pos' | 'assets';
+}
+
+export const SAAS_WEB_APPS: SaasAppItem[] = [
+  {
+    id: 'pos-system',
+    name: 'POS & Retail System',
+    category: 'Point of Sale & Billing',
+    description:
+      'Full-stack POS web app for fast checkout, receipts, stock tracking, and daily sales reports.',
+    url: 'https://possystem-xi.vercel.app',
+    iconName: 'pos',
+  },
+  {
+    id: 'it-assets',
+    name: 'IT Assets Tracker',
+    category: 'Asset & Equipment Control',
+    description:
+      'Full-stack SaaS platform to track laptops, servers, software licenses, and staff assignments.',
+    url: 'https://itassets-pi.vercel.app',
+    iconName: 'assets',
+  },
+];
+
 /**
  * Editable Company Configuration
  * Update company name, contact details, email, WhatsApp number, and social links here.
@@ -928,7 +958,14 @@ export interface LocalizedSiteContent {
     closeLegalAria: string;
     privacyParagraphs: string[];
     termsParagraphs: string[];
+    saasAppsEyebrow: string;
+    saasAppsTitle: string;
+    saasAppsSubtitle: string;
+    openAppSite: string;
+    requestCustomApp: string;
+    closeSaasAppsAria: string;
   };
+  saasApps: SaasAppItem[];
   controls: {
     themeButtonPrefix: string;
     themeEyebrow: string;
@@ -969,7 +1006,7 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       subtitle:
         'Custom SaaS web apps, cloud hosting, Starlink & radio links, office Wi-Fi, and CCTV security—built and supported by one team.',
       primaryCta: 'Start Your Project',
-      secondaryCta: 'See Sample Work',
+      secondaryCta: 'Explore SaaS Apps',
       audiences: ['Companies & Startups', 'Schools & Clinics', 'Ghana & Remote Support'],
       cloudEngineLabel: 'Cloud Engine',
       cloudComputeLabel: 'Cloud Compute',
@@ -1177,7 +1214,14 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
         `Information on this site outlines the IT, SaaS software, cloud, networking, and security services offered by ${COMPANY_INFO.name}.`,
         'Sample setups in the Projects section are examples for planning. Final pricing, timelines, and support terms are agreed in writing.',
       ],
+      saasAppsEyebrow: 'Full-Stack SaaS Web Apps',
+      saasAppsTitle: 'Live SaaS Applications',
+      saasAppsSubtitle: 'Explore our live web applications below and open any app directly.',
+      openAppSite: 'Open Web App',
+      requestCustomApp: 'Build Custom SaaS App',
+      closeSaasAppsAria: 'Close SaaS web apps list',
     },
+    saasApps: SAAS_WEB_APPS,
     controls: {
       themeButtonPrefix: 'Theme',
       themeEyebrow: 'Theme Selector',
@@ -1231,7 +1275,7 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       subtitle:
         'Applications web SaaS, hébergement cloud, Starlink & liaisons radio, Wi-Fi de bureau et vidéosurveillance CCTV—gérés par une seule équipe.',
       primaryCta: 'Lancer Votre Projet',
-      secondaryCta: 'Voir Nos Exemples',
+      secondaryCta: 'Voir Nos Applis SaaS',
       audiences: ['Entreprises & Startups', 'Écoles & Cliniques', 'Ghana & Afrique de l’Ouest'],
       cloudEngineLabel: 'Moteur Cloud',
       cloudComputeLabel: 'Calcul Cloud',
@@ -1941,7 +1985,33 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
         `Ce site présente les services IT, SaaS, cloud, réseaux et sécurité proposés par ${COMPANY_INFO.name}.`,
         'Les exemples présentés servent de base de discussion. Tarifs, délais et garanties finaux sont confirmés par écrit.',
       ],
+      saasAppsEyebrow: 'Applications Web SaaS Full-Stack',
+      saasAppsTitle: 'Nos Applications SaaS en Ligne',
+      saasAppsSubtitle: 'Découvrez nos applications web ci-dessous et ouvrez chaque site directement.',
+      openAppSite: 'Ouvrir l’Application',
+      requestCustomApp: 'Créer une Appli SaaS',
+      closeSaasAppsAria: 'Fermer la liste des applications SaaS',
     },
+    saasApps: [
+      {
+        id: 'pos-system',
+        name: 'Système POS & Caisse',
+        category: 'Caisse & Gestion de Stock',
+        description:
+          'Application web full-stack pour encaissement rapide, reçus, gestion de stock et rapports journaliers.',
+        url: 'https://possystem-xi.vercel.app',
+        iconName: 'pos',
+      },
+      {
+        id: 'it-assets',
+        name: 'Suivi du Parc IT',
+        category: 'Gestion des Actifs IT',
+        description:
+          'Plateforme SaaS full-stack pour suivre ordinateurs, serveurs, licences et attributions matériel.',
+        url: 'https://itassets-pi.vercel.app',
+        iconName: 'assets',
+      },
+    ],
     controls: {
       themeButtonPrefix: 'Thème',
       themeEyebrow: 'Sélecteur de Thème',
