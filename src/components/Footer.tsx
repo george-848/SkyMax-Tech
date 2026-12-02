@@ -61,39 +61,12 @@ export function Footer({lang, onNavigate, onOpenService, onOpenLegal}: FooterPro
               className="inline-flex items-center gap-2.5 text-[var(--text-primary)] font-bold text-base tracking-tight hover:text-[var(--accent)] transition-colors"
               style={{fontFamily: 'var(--font-display)'}}
             >
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 64 64"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect
-                  x="1"
-                  y="1"
-                  width="62"
-                  height="62"
-                  rx="14"
-                  style={{fill: 'var(--bg-surface)', stroke: 'var(--border-subtle)'}}
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M16 44V20L26 32L36 20V44"
-                  style={{stroke: 'var(--text-primary)'}}
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M44 22L49 27L44 32"
-                  style={{stroke: 'var(--accent)'}}
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect x="42" y="38" width="7" height="7" rx="2" style={{fill: 'var(--accent-amber)'}} />
-              </svg>
+              <img
+                src={COMPANY_INFO.logoUrl}
+                alt={`${COMPANY_INFO.name} logo`}
+                referrerPolicy="no-referrer"
+                className="h-12 sm:h-14 w-auto max-w-[200px] rounded-lg object-contain shrink-0"
+              />
               <span>{COMPANY_INFO.name}</span>
             </a>
 

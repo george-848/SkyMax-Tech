@@ -53,7 +53,7 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           className={`flex items-center justify-between gap-2.5 xl:gap-6 transition-all duration-300 ${
-            scrolled || mobileOpen ? 'py-3' : 'py-4 sm:py-5'
+            scrolled || mobileOpen ? 'py-2.5' : 'py-3 sm:py-3.5'
           }`}
         >
           {/* Zone 1: Clean single-line brand mark */}
@@ -66,39 +66,12 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
             className="inline-flex items-center gap-2 sm:gap-2.5 text-[var(--text-primary)] font-bold text-[15px] sm:text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md"
             style={{fontFamily: 'var(--font-display)'}}
           >
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect
-                x="1"
-                y="1"
-                width="62"
-                height="62"
-                rx="14"
-                style={{fill: 'var(--bg-surface)', stroke: 'var(--border-subtle)'}}
-                strokeWidth="2.5"
-              />
-              <path
-                d="M16 44V20L26 32L36 20V44"
-                style={{stroke: 'var(--text-primary)'}}
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M44 22L49 27L44 32"
-                style={{stroke: 'var(--accent)'}}
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <rect x="42" y="38" width="7" height="7" rx="2" style={{fill: 'var(--accent-amber)'}} />
-            </svg>
+            <img
+              src={COMPANY_INFO.logoUrl}
+              alt={`${COMPANY_INFO.name} logo`}
+              referrerPolicy="no-referrer"
+              className="h-12 sm:h-14 w-auto max-w-[200px] rounded-lg object-contain shrink-0"
+            />
             <span>{COMPANY_INFO.name}</span>
           </a>
 

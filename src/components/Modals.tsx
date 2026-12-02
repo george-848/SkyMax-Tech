@@ -520,6 +520,22 @@ export function SaasAppsModal({
                         <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
                           {app.description}
                         </p>
+
+                        <div className="mt-3.5 pt-3 border-t border-[var(--border-subtle)]/70">
+                          <p className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[var(--accent-amber)] mb-2">
+                            {copy.builtForLabel}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {app.targetCompanies.map((company) => (
+                              <span
+                                key={company}
+                                className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[11px] font-medium text-[var(--text-secondary)]"
+                              >
+                                {company}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
 
                       <div className="mt-4 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">

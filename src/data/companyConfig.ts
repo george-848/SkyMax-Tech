@@ -89,6 +89,7 @@ export interface SaasAppItem {
   name: string;
   category: string;
   description: string;
+  targetCompanies: string[];
   url: string;
   iconName: 'pos' | 'assets';
 }
@@ -96,19 +97,33 @@ export interface SaasAppItem {
 export const SAAS_WEB_APPS: SaasAppItem[] = [
   {
     id: 'pos-system',
-    name: 'POS & Retail System',
-    category: 'Point of Sale & Billing',
+    name: 'Enterprise POS & Retail Management System',
+    category: 'Point of Sale, Billing & Inventory',
     description:
-      'Full-stack POS web app for fast checkout, receipts, stock tracking, and daily sales reports.',
+      'Full-stack POS web platform for fast checkout, barcode billing, multi-branch stock control, supplier tracking, and daily profit reports.',
+    targetCompanies: [
+      'Retail Shops',
+      'Supermarkets',
+      'Grocery Stores',
+      'Pharmacies',
+      'Wholesale Depots',
+    ],
     url: 'https://possystem-xi.vercel.app',
     iconName: 'pos',
   },
   {
     id: 'it-assets',
-    name: 'IT Assets Tracker',
-    category: 'Asset & Equipment Control',
+    name: 'IT Assets, Helpdesk & ITSM Platform',
+    category: 'IT Asset Control, Helpdesk & ITSM',
     description:
-      'Full-stack SaaS platform to track laptops, servers, software licenses, and staff assignments.',
+      'Full-stack ITSM & asset SaaS to manage laptops, servers, software licenses, support tickets, SLAs, and staff equipment handovers.',
+    targetCompanies: [
+      'Corporate Offices',
+      'Schools & Universities',
+      'Hospitals & Clinics',
+      'Banks & FinTech',
+      'IT Teams',
+    ],
     url: 'https://itassets-pi.vercel.app',
     iconName: 'assets',
   },
@@ -121,6 +136,7 @@ export const SAAS_WEB_APPS: SaasAppItem[] = [
 export const COMPANY_INFO = {
   name: 'SkyMax Technology',
   shortMark: 'ST',
+  logoUrl: 'https://i.imgur.com/XlMYnDb.png',
   tagline: 'Business IT, Cloud & SaaS Software',
   footerIntro:
     'Simple web software, cloud hosting, office Wi-Fi, and CCTV security from one team.',
@@ -961,6 +977,7 @@ export interface LocalizedSiteContent {
     saasAppsEyebrow: string;
     saasAppsTitle: string;
     saasAppsSubtitle: string;
+    builtForLabel: string;
     openAppSite: string;
     requestCustomApp: string;
     closeSaasAppsAria: string;
@@ -1217,6 +1234,7 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       saasAppsEyebrow: 'Full-Stack SaaS Web Apps',
       saasAppsTitle: 'Live SaaS Applications',
       saasAppsSubtitle: 'Explore our live web applications below and open any app directly.',
+      builtForLabel: 'Built For',
       openAppSite: 'Open Web App',
       requestCustomApp: 'Build Custom SaaS App',
       closeSaasAppsAria: 'Close SaaS web apps list',
@@ -1988,6 +2006,7 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       saasAppsEyebrow: 'Applications Web SaaS Full-Stack',
       saasAppsTitle: 'Nos Applications SaaS en Ligne',
       saasAppsSubtitle: 'Découvrez nos applications web ci-dessous et ouvrez chaque site directement.',
+      builtForLabel: 'Idéal Pour',
       openAppSite: 'Ouvrir l’Application',
       requestCustomApp: 'Créer une Appli SaaS',
       closeSaasAppsAria: 'Fermer la liste des applications SaaS',
@@ -1995,19 +2014,33 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
     saasApps: [
       {
         id: 'pos-system',
-        name: 'Système POS & Caisse',
-        category: 'Caisse & Gestion de Stock',
+        name: 'Système Enterprise POS & Gestion Retail',
+        category: 'Caisse, Facturation & Stocks',
         description:
-          'Application web full-stack pour encaissement rapide, reçus, gestion de stock et rapports journaliers.',
+          'Plateforme POS full-stack pour encaissement rapide, facturation codes-barres, gestion multi-agences et rapports de ventes.',
+        targetCompanies: [
+          'Boutiques',
+          'Supermarchés',
+          'Épiceries',
+          'Pharmacies',
+          'Dépôts & Grossistes',
+        ],
         url: 'https://possystem-xi.vercel.app',
         iconName: 'pos',
       },
       {
         id: 'it-assets',
-        name: 'Suivi du Parc IT',
-        category: 'Gestion des Actifs IT',
+        name: 'Plateforme Actifs IT, Helpdesk & ITSM',
+        category: 'Actifs IT, Support & ITSM',
         description:
-          'Plateforme SaaS full-stack pour suivre ordinateurs, serveurs, licences et attributions matériel.',
+          'Suite SaaS ITSM pour suivre ordinateurs, serveurs, licences logicielles, tickets support, SLA et affectations matériel.',
+        targetCompanies: [
+          'Entreprises',
+          'Écoles & Universités',
+          'Cliniques & Hôpitaux',
+          'Banques & FinTech',
+          'Équipes IT',
+        ],
         url: 'https://itassets-pi.vercel.app',
         iconName: 'assets',
       },
