@@ -1248,12 +1248,12 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       modeLabels: {Dark: 'Dark', Light: 'Light'},
       themes: {
         'cobalt-slate': {
-          name: 'Navy Prism',
-          description: 'Deep navy void with cyan, violet & amber blend',
+          name: 'Console Dark',
+          description: 'Midnight navy #121a2d with cobalt blue & emerald mint',
         },
         'nordic-daylight': {
-          name: 'Nordic Daylight',
-          description: 'Crisp white & cool mist with cobalt-violet highlights',
+          name: 'Console Light',
+          description: 'Clean #f3f4f6 slate & white cards with royal cobalt #3454d1',
         },
         'graphite-amber': {
           name: 'Graphite Amber',
@@ -2053,12 +2053,12 @@ export const I18N: Record<LanguageCode, LocalizedSiteContent> = {
       modeLabels: {Dark: 'Sombre', Light: 'Clair'},
       themes: {
         'cobalt-slate': {
-          name: 'Navy Prisme',
-          description: 'Bleu nuit profond avec dégradé cyan, violet & ambre',
+          name: 'Console Sombre',
+          description: 'Bleu nuit #121a2d avec bleu cobalt & vert menthe',
         },
         'nordic-daylight': {
-          name: 'Lumière Nordique',
-          description: 'Blanc pur et brume douce avec accents cobalt-violet',
+          name: 'Console Claire',
+          description: 'Gris clair #f3f4f6 & cartes blanches avec cobalt #3454d1',
         },
         'graphite-amber': {
           name: 'Graphite Ambre',

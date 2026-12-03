@@ -93,26 +93,45 @@ export default function App() {
     document.documentElement.dataset.theme = DEFAULT_THEME;
   }, []);
 
-  // Scroll-spy for single-page menu arrangement
+  // IntersectionObserver scroll-spy for zero layout thrashing on scroll
   useEffect(() => {
-    const onScroll = () => {
-      const scrollMarker = window.scrollY + 150;
-      for (const id of SECTIONS) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollMarker >= top && scrollMarker < top + height) {
-            setActiveSection(id);
-            break;
+    const elements = SECTIONS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
+
+    const visibleRatios = new Map<SectionId, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id as SectionId;
+          if (entry.isIntersecting) {
+            visibleRatios.set(id, entry.intersectionRatio);
+          } else {
+            visibleRatios.delete(id);
           }
         }
+        if (visibleRatios.size > 0) {
+          let bestId: SectionId = SECTIONS[0];
+          let bestRatio = -1;
+          for (const id of SECTIONS) {
+            const ratio = visibleRatios.get(id);
+            if (ratio !== undefined && ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          }
+          setActiveSection((prev) => (prev === bestId ? prev : bestId));
+        }
+      },
+      {
+        rootMargin: '-18% 0px -55% 0px',
+        threshold: [0, 0.1, 0.25, 0.5],
       }
-    };
+    );
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = useCallback((sectionId: SectionId, serviceChoice?: string) => {
@@ -137,7 +156,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-x-hidden transition-colors duration-200">
+      <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-x-clip">
         <Navbar
           activeSection={activeSection}
           onNavigate={(id) => scrollToSection(id)}

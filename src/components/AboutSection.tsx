@@ -28,7 +28,7 @@ export function AboutSection({onScheduleConsultation, lang}: AboutSectionProps) 
   return (
     <section
       id="about"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
@@ -36,8 +36,10 @@ export function AboutSection({onScheduleConsultation, lang}: AboutSectionProps) 
           <Reveal direction="left" className="lg:col-span-6 relative">
             <div
               aria-hidden="true"
-              className="absolute -inset-4 rounded-full blur-3xl -z-10"
-              style={{backgroundColor: 'var(--accent-glow)'}}
+              className="pointer-events-none absolute -inset-10 rounded-full -z-10"
+              style={{
+                background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
+              }}
             />
             <div
               className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 hover:border-[var(--accent-border)] transition-colors duration-300"
@@ -100,7 +102,7 @@ export function AboutSection({onScheduleConsultation, lang}: AboutSectionProps) 
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-[var(--border-subtle)]">
               <div
-                className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 group"
+                className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] p-4 sm:p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 group"
                 style={{boxShadow: 'var(--shadow-card)'}}
               >
                 <div className="flex items-center gap-2.5">
@@ -116,7 +118,7 @@ export function AboutSection({onScheduleConsultation, lang}: AboutSectionProps) 
                 </p>
               </div>
               <div
-                className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 group"
+                className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] p-4 sm:p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 group"
                 style={{boxShadow: 'var(--shadow-card)'}}
               >
                 <div className="flex items-center gap-2.5">

@@ -13,7 +13,7 @@ export function LanguageSwitcher({activeLanguage, onSelectLanguage}: LanguageSwi
     <div
       role="group"
       aria-label={t.switchLanguageAria}
-      className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-md shadow-sm shrink-0"
+      className="inline-flex items-center gap-0.5 p-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm shrink-0"
     >
       <span
         className="pl-2 pr-1 text-[var(--accent)] flex items-center justify-center"

@@ -1,3 +1,4 @@
+import {useEffect, useRef, useState} from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,20 +22,36 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [heroInView, setHeroInView] = useState(true);
   const {hero, trustPillars} = I18N[lang];
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHeroInView(entry.isIntersecting);
+      },
+      {threshold: 0.01}
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const fadeUp = (delay = 0) => ({
-    initial: prefersReducedMotion ? {opacity: 1, y: 0} : {opacity: 0, y: 18},
+    initial: prefersReducedMotion ? {opacity: 1, y: 0} : {opacity: 0, y: 12},
     animate: {opacity: 1, y: 0},
     transition: prefersReducedMotion
       ? {duration: 0}
-      : {duration: 0.5, delay, ease: EASE_OUT_EXPO},
+      : {duration: 0.32, delay: Math.min(delay, 0.18), ease: EASE_OUT_EXPO},
   });
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-10 border-b border-[var(--border-subtle)]"
+      className="relative bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-clip pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-10 border-b border-[var(--border-subtle)]"
     >
       {/* Visible animated backdrop cropped to upper portion + theme-aware contrast scrim */}
       <div className="absolute inset-0 pointer-events-none">
@@ -45,7 +62,9 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
             eager
             fallbackTitle="Cloud Technology Infrastructure"
             style={{opacity: 'var(--hero-img-opacity)'}}
-            className="w-full h-full object-cover object-center animate-hero-swing will-change-transform"
+            className={`w-full h-full object-cover object-center animate-hero-swing ${
+              !heroInView || prefersReducedMotion ? 'animate-paused' : ''
+            }`}
           />
           <div
             aria-hidden="true"
@@ -69,18 +88,24 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
         />
         <div
           aria-hidden="true"
-          className="absolute -top-16 -left-20 w-80 h-80 rounded-full blur-[100px]"
-          style={{backgroundColor: 'var(--glow-violet)'}}
+          className="absolute -top-24 -left-28 w-[28rem] h-[28rem] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, var(--glow-violet) 0%, transparent 70%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute top-12 -right-16 w-80 h-80 rounded-full blur-[100px]"
-          style={{backgroundColor: 'var(--glow-cyan)'}}
+          className="absolute top-4 -right-24 w-[28rem] h-[28rem] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, var(--glow-cyan) 0%, transparent 70%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full blur-[110px]"
-          style={{backgroundColor: 'var(--glow-amber)'}}
+          className="absolute -bottom-32 left-1/3 w-[32rem] h-[32rem] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, var(--glow-amber) 0%, transparent 70%)',
+          }}
         />
       </div>
 
@@ -122,7 +147,7 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
               <button
                 type="button"
                 onClick={onStartProject}
-                className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] font-bold text-sm transition-[transform,background-color] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <span>{hero.primaryCta}</span>
                 <ArrowRight
@@ -134,7 +159,7 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
               <button
                 type="button"
                 onClick={onViewProjects}
-                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] font-semibold text-sm transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] font-semibold text-sm transition-[border-color,background-color] duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <span>{hero.secondaryCta}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -159,6 +184,7 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
               cloudEngineLabel={hero.cloudEngineLabel}
               cloudComputeLabel={hero.cloudComputeLabel}
               floatingProducts={hero.floatingProducts}
+              paused={!heroInView}
             />
           </motion.div>
         </div>

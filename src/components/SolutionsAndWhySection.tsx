@@ -42,7 +42,7 @@ export function SolutionsAndWhySection({onDiscussSolution, lang}: SolutionsAndWh
   return (
     <section
       id="why-us"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-x-clip border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Sticky Left Editorial Intro + 2x4 Trust Cards Grid */}
@@ -88,7 +88,7 @@ export function SolutionsAndWhySection({onDiscussSolution, lang}: SolutionsAndWh
               return (
                 <StaggerCard key={item.title} index={idx} className="flex">
                   <div
-                    className="w-full relative overflow-hidden p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] hover:-translate-y-1 transition-all duration-200 group"
+                    className="w-full relative overflow-hidden p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] hover:-translate-y-1 transition-[transform,border-color] duration-200 group"
                     style={{boxShadow: 'var(--shadow-card)'}}
                   >
                     <div
@@ -152,7 +152,7 @@ export function SolutionsAndWhySection({onDiscussSolution, lang}: SolutionsAndWh
               return (
                 <StaggerCard key={sol.index} index={idx} className="flex">
                   <article
-                    className="w-full relative overflow-hidden rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 sm:p-6 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 transition-all duration-200 group"
+                    className="w-full relative overflow-hidden rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 sm:p-6 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 transition-[transform,border-color] duration-200 group"
                     style={{boxShadow: 'var(--shadow-card)'}}
                   >
                     <div

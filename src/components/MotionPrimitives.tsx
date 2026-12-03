@@ -24,12 +24,12 @@ export function Reveal({
 
   const initial =
     direction === 'left'
-      ? {opacity: 0, x: -20}
+      ? {opacity: 0, x: -12}
       : direction === 'right'
-        ? {opacity: 0, x: 20}
+        ? {opacity: 0, x: 12}
         : direction === 'scale'
-          ? {opacity: 0, scale: 0.96}
-          : {opacity: 0, y: 18};
+          ? {opacity: 0, scale: 0.98}
+          : {opacity: 0, y: 10};
 
   const target =
     direction === 'left' || direction === 'right'
@@ -42,8 +42,8 @@ export function Reveal({
     <motion.div
       initial={initial}
       whileInView={target}
-      viewport={{once: true, amount: 0.1}}
-      transition={{duration: 0.5, delay, ease: MODERN_EASE}}
+      viewport={{once: true, amount: 'some', margin: '0px 0px 100px 0px'}}
+      transition={{duration: 0.28, delay: Math.min(delay, 0.12), ease: MODERN_EASE}}
       className={className}
     >
       {children}
@@ -66,12 +66,12 @@ export function StaggerCard({children, index, className = ''}: StaggerItemProps)
 
   return (
     <motion.div
-      initial={{opacity: 0, y: 16}}
+      initial={{opacity: 0, y: 10}}
       whileInView={{opacity: 1, y: 0}}
-      viewport={{once: true, amount: 0.08}}
+      viewport={{once: true, amount: 'some', margin: '0px 0px 100px 0px'}}
       transition={{
-        duration: 0.42,
-        delay: Math.min(index * 0.055, 0.28),
+        duration: 0.24,
+        delay: Math.min(index * 0.025, 0.1),
         ease: MODERN_EASE,
       }}
       className={className}

@@ -11,17 +11,17 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'cobalt-slate',
-    name: 'Obsidian Azure',
+    name: 'Console Dark',
     mode: 'Dark',
-    description: 'Deep obsidian slate with sky-azure & sovereign gold',
-    swatches: ['#070C16', '#38BDF8', '#F59E0B'],
+    description: 'Deep navy console #121a2d with cobalt blue & mint emerald',
+    swatches: ['#121a2d', '#6487ed', '#34d399'],
   },
   {
     id: 'nordic-daylight',
-    name: 'Nordic Daylight',
+    name: 'Console Light',
     mode: 'Light',
-    description: 'Crisp white & cool mist with cobalt-violet highlights',
-    swatches: ['#FFFFFF', '#F7F9FC', '#1D4ED8'],
+    description: 'Crisp slate #f3f4f6 & white cards with royal cobalt #3454d1',
+    swatches: ['#f3f4f6', '#ffffff', '#3454d1'],
   },
   {
     id: 'graphite-amber',

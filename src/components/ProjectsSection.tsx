@@ -67,7 +67,7 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <Reveal className="max-w-2xl text-left mb-10 sm:mb-12 space-y-3">
@@ -124,17 +124,16 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
             const localizedCategory = copy.categoryLabels[project.category];
             return (
               <motion.article
-                key={project.id}
-                layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? {opacity: 1, y: 0} : {opacity: 0, y: 14}}
+                key={`${selectedCategory}-${project.id}`}
+                initial={prefersReducedMotion ? {opacity: 1, y: 0} : {opacity: 0, y: 10}}
                 animate={{opacity: 1, y: 0}}
                 whileHover={prefersReducedMotion ? undefined : {y: -4}}
                 transition={{
-                  duration: 0.35,
-                  delay: Math.min(idx * 0.05, 0.2),
+                  duration: 0.25,
+                  delay: Math.min(idx * 0.03, 0.12),
                   ease: MODERN_EASE,
                 }}
-                className="group relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] transition-[transform,border-color] duration-200 flex flex-col justify-between"
                 style={{boxShadow: 'var(--shadow-card)'}}
               >
                 <div>
@@ -223,7 +222,7 @@ export function ProjectsSection({lang, onSelectProject}: ProjectsSectionProps) {
               return (
                 <article
                   key={app.id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-all duration-200 group"
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-[transform,border-color] duration-200 group"
                   style={{boxShadow: 'var(--shadow-card)'}}
                 >
                   <div>

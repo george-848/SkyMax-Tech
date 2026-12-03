@@ -47,17 +47,21 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/4 w-96 h-96 rounded-full blur-[120px]"
-        style={{backgroundColor: 'var(--accent-glow)'}}
+        className="pointer-events-none absolute -right-24 top-1/4 w-[32rem] h-[32rem] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 bottom-1/4 w-96 h-96 rounded-full blur-[120px]"
-        style={{backgroundColor: 'var(--accent-glow)'}}
+        className="pointer-events-none absolute -left-24 bottom-1/4 w-[32rem] h-[32rem] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -87,7 +91,7 @@ export function ServicesSection({
             return (
               <StaggerCard key={service.id} index={index} className="flex">
                 <article
-                  className="w-full relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 overflow-hidden transition-all duration-300 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 group"
+                  className="w-full relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 overflow-hidden transition-[transform,border-color] duration-200 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 group"
                   style={{boxShadow: 'var(--shadow-card)'}}
                 >
                   <div

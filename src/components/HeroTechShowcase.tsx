@@ -5,6 +5,7 @@ export interface HeroTechShowcaseProps {
   cloudEngineLabel: string;
   cloudComputeLabel: string;
   floatingProducts: [string, string, string, string, string];
+  paused?: boolean;
 }
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -28,7 +29,7 @@ function OrbitalRingBackdrop({reducedMotion}: {reducedMotion: boolean}) {
         aria-hidden="true"
         animate={reducedMotion ? undefined : {rotate: 360}}
         transition={{duration: 12, repeat: Infinity, ease: 'linear'}}
-        className="absolute inset-3 rounded-full opacity-55 blur-xl pointer-events-none transform-gpu"
+        className="absolute inset-3 rounded-full opacity-30 pointer-events-none transform-gpu"
         style={{
           background:
             'conic-gradient(from 0deg, var(--accent), transparent 30%, var(--accent-deep) 58%, var(--accent-amber) 78%, transparent 94%)',
@@ -114,7 +115,7 @@ function SettingsGearCluster({reducedMotion}: {reducedMotion: boolean}) {
       </div>
 
       {/* Subtle calibration ring separating gears from foreground cloud */}
-      <div className="absolute inset-5 rounded-full border border-[var(--accent-border)]/40 bg-[var(--bg-surface)]/55 backdrop-blur-[2px]" />
+      <div className="absolute inset-5 rounded-full border border-[var(--accent-border)]/40 bg-[var(--bg-surface)]/75" />
     </div>
   );
 }
@@ -128,7 +129,7 @@ function CloudEngineCore({
 }) {
   return (
     <div
-      className="relative z-10 w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-full border border-[var(--accent-border)] bg-[var(--bg-surface)]/92 backdrop-blur-md flex flex-col items-center justify-center overflow-hidden"
+      className="relative z-10 w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-full border border-[var(--accent-border)] bg-[var(--bg-surface)] flex flex-col items-center justify-center overflow-hidden"
       style={{
         boxShadow: 'var(--shadow-card), inset 0 0 32px var(--accent-soft)',
       }}
@@ -253,7 +254,7 @@ function CloudEngineCore({
           />
         </svg>
 
-        <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-primary)]/92 border border-[var(--border-subtle)] backdrop-blur-sm">
+        <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--bg-primary)] border border-[var(--border-subtle)]">
           <Cloud className="w-3 h-3 text-[var(--accent)]" aria-hidden="true" />
           <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[var(--text-primary)] uppercase">
             {cloudEngineLabel}
@@ -275,7 +276,7 @@ function ComputeTelemetryCard({
 }) {
   return (
     <div
-      className={`p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md ${className}`}
+      className={`p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${className}`}
       style={{boxShadow: 'var(--shadow-card)'}}
     >
       <div className="flex items-center justify-between gap-2">
@@ -315,37 +316,39 @@ export function HeroTechShowcase({
   cloudEngineLabel,
   cloudComputeLabel,
   floatingProducts,
+  paused = false,
 }: HeroTechShowcaseProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const pauseAmbient = prefersReducedMotion || paused;
 
   return (
     <div className="w-full select-none">
       {/* Desktop / Tablet Orbital Perimeter Composition (sm+) */}
       <div className="hidden sm:flex relative w-full h-[385px] lg:h-[420px] items-center justify-center">
         <motion.div
-          initial={prefersReducedMotion ? {scale: 1, opacity: 1} : {scale: 0.92, opacity: 0}}
+          initial={prefersReducedMotion ? {scale: 1, opacity: 1} : {scale: 0.94, opacity: 0}}
           animate={{scale: 1, opacity: 1}}
-          transition={prefersReducedMotion ? {duration: 0} : {duration: 0.75, ease: EASE_OUT_EXPO}}
+          transition={prefersReducedMotion ? {duration: 0} : {duration: 0.45, ease: EASE_OUT_EXPO}}
           className="relative w-[300px] h-[300px] lg:w-[348px] lg:h-[348px] flex items-center justify-center"
         >
-          <OrbitalRingBackdrop reducedMotion={prefersReducedMotion} />
+          <OrbitalRingBackdrop reducedMotion={pauseAmbient} />
           <CloudEngineCore
             cloudEngineLabel={cloudEngineLabel}
-            reducedMotion={prefersReducedMotion}
+            reducedMotion={pauseAmbient}
           />
         </motion.div>
 
         {/* Safe Perimeter Anchor Cards Layer (zero negative offsets, zero clipping) */}
         <div className="absolute inset-0 pointer-events-none z-20">
           <motion.div
-            initial={prefersReducedMotion ? {opacity: 1, x: 0} : {opacity: 0, x: 14}}
+            initial={prefersReducedMotion ? {opacity: 1, x: 0} : {opacity: 0, x: 10}}
             animate={{opacity: 1, x: 0}}
             transition={
-              prefersReducedMotion ? {duration: 0} : {duration: 0.65, delay: 0.3, ease: EASE_OUT_EXPO}
+              prefersReducedMotion ? {duration: 0} : {duration: 0.4, delay: 0.2, ease: EASE_OUT_EXPO}
             }
             className="absolute top-3 right-0"
           >
-            <ComputeTelemetryCard label={cloudComputeLabel} reducedMotion={prefersReducedMotion} />
+            <ComputeTelemetryCard label={cloudComputeLabel} reducedMotion={pauseAmbient} />
           </motion.div>
 
           {floatingProducts.map((label, idx) => {
@@ -354,9 +357,9 @@ export function HeroTechShowcase({
             return (
               <motion.div
                 key={label}
-                className={`absolute ${slot.pos} flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md transform-gpu`}
+                className={`absolute ${slot.pos} flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transform-gpu`}
                 style={{boxShadow: 'var(--shadow-card)'}}
-                animate={prefersReducedMotion ? undefined : {y: [0, slot.drift, 0]}}
+                animate={pauseAmbient ? undefined : {y: [0, slot.drift, 0]}}
                 transition={{
                   duration: 5,
                   repeat: Infinity,
@@ -382,10 +385,10 @@ export function HeroTechShowcase({
           transition={prefersReducedMotion ? {duration: 0} : {duration: 0.7, ease: EASE_OUT_EXPO}}
           className="relative w-[248px] h-[248px] flex items-center justify-center"
         >
-          <OrbitalRingBackdrop reducedMotion={prefersReducedMotion} />
+          <OrbitalRingBackdrop reducedMotion={pauseAmbient} />
           <CloudEngineCore
             cloudEngineLabel={cloudEngineLabel}
-            reducedMotion={prefersReducedMotion}
+            reducedMotion={pauseAmbient}
           />
         </motion.div>
 
@@ -410,7 +413,7 @@ export function HeroTechShowcase({
           })}
           <ComputeTelemetryCard
             label={cloudComputeLabel}
-            reducedMotion={prefersReducedMotion}
+            reducedMotion={pauseAmbient}
             className="col-span-2"
           />
         </div>

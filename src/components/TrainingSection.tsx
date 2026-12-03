@@ -31,7 +31,7 @@ export function TrainingSection({lang, onBookTeamTraining}: TrainingSectionProps
   return (
     <section
       id="training"
-      className="py-14 sm:py-20 lg:py-24 text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
       style={{
         backgroundColor: 'color-mix(in srgb, var(--bg-surface) 45%, var(--bg-primary))',
       }}
@@ -39,8 +39,10 @@ export function TrainingSection({lang, onBookTeamTraining}: TrainingSectionProps
       <div aria-hidden="true" className="absolute inset-0 navy-grid opacity-55 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 right-1/4 w-96 h-96 rounded-full blur-[120px]"
-        style={{backgroundColor: 'var(--glow-amber)'}}
+        className="pointer-events-none absolute -top-24 right-1/4 w-[32rem] h-[32rem] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, var(--glow-amber) 0%, transparent 70%)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -121,7 +123,7 @@ export function TrainingSection({lang, onBookTeamTraining}: TrainingSectionProps
               return (
                 <StaggerCard key={track.id} index={idx} className="flex">
                   <article
-                    className="w-full relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 transition-all duration-200 group"
+                    className="w-full relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between hover:border-[var(--accent-border)] hover:-translate-y-1 transition-[transform,border-color] duration-200 group"
                     style={{boxShadow: 'var(--shadow-card)'}}
                   >
                     <div

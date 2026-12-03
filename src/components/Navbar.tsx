@@ -30,10 +30,23 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
   const t = I18N[lang].nav;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
+    let rafId = 0;
+    const updateScrolled = () => {
+      rafId = 0;
+      const next = window.scrollY > 20;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrolled);
+      }
+    };
+    updateScrolled();
     window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleNav = (section: SectionId) => {
@@ -44,15 +57,15 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
   return (
     <header
       id="site-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[var(--bg-primary)]/95 border-b border-[var(--border-subtle)] backdrop-blur-md shadow-lg'
+          ? 'bg-[var(--bg-primary)]/98 border-b border-[var(--border-subtle)] shadow-lg'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-5">
         <div
-          className={`flex items-center justify-between gap-2 xl:gap-4 transition-all duration-300 ${
+          className={`flex items-center justify-between gap-2 xl:gap-4 transition-[padding] duration-200 ${
             scrolled || mobileOpen ? 'py-0.5' : 'py-1'
           }`}
         >
@@ -146,7 +159,7 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
             animate={{opacity: 1, height: 'auto'}}
             exit={prefersReducedMotion ? {opacity: 0} : {opacity: 0, height: 0}}
             transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
-            className="lg:hidden overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/98 backdrop-blur-xl shadow-2xl max-h-[80vh] overflow-y-auto"
+            className="lg:hidden overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] shadow-2xl max-h-[80vh] overflow-y-auto"
           >
             <nav
               aria-label="Mobile Navigation"

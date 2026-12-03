@@ -33,12 +33,14 @@ export function ProcessSection({lang}: ProcessSectionProps) {
   return (
     <section
       id="process"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-10 w-80 h-80 rounded-full blur-[120px]"
-        style={{backgroundColor: 'var(--accent-glow)'}}
+        className="pointer-events-none absolute top-4 right-4 w-[28rem] h-[28rem] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

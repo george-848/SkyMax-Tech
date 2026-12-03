@@ -46,7 +46,7 @@ export function TechExpertiseSection({lang}: TechExpertiseSectionProps) {
   return (
     <section
       id="tech"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden border-b border-[var(--border-subtle)]"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-clip border-b border-[var(--border-subtle)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left">
         <Reveal className="max-w-2xl mb-10 sm:mb-12 space-y-3">
@@ -97,28 +97,26 @@ export function TechExpertiseSection({lang}: TechExpertiseSectionProps) {
         </div>
 
         {/* Clean 4-Column Tech Grid */}
-        <motion.div
-          layout={!prefersReducedMotion}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 text-left"
-        >
-          <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={prefersReducedMotion ? {opacity: 1} : {opacity: 0, y: 6}}
+            animate={{opacity: 1, y: 0}}
+            exit={prefersReducedMotion ? {opacity: 0} : {opacity: 0}}
+            transition={{duration: 0.18, ease: MODERN_EASE}}
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 text-left"
+          >
             {visibleItems.map((tech) => {
               const roleText = copy.roleOverrides?.[tech.name] ?? tech.role;
               return (
-                <motion.div
+                <div
                   key={`${tech.category}-${tech.name}`}
-                  layout={!prefersReducedMotion}
-                  initial={prefersReducedMotion ? {opacity: 1, scale: 1} : {opacity: 0, scale: 0.96}}
-                  animate={{opacity: 1, scale: 1}}
-                  exit={prefersReducedMotion ? {opacity: 0} : {opacity: 0, scale: 0.96}}
-                  whileHover={prefersReducedMotion ? undefined : {y: -3}}
-                  transition={{duration: 0.22, ease: MODERN_EASE}}
-                  className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-start gap-3.5 hover:border-[var(--accent-border)] transition-colors duration-200 group"
+                  className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-start gap-3.5 hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-[transform,border-color] duration-200 group"
                   style={{boxShadow: 'var(--shadow-card)'}}
                 >
                   <div
                     aria-hidden="true"
-                    className="w-10 h-10 rounded-xl shrink-0 border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)] group-hover:scale-105 flex items-center justify-center font-mono text-[11px] font-bold transition-all duration-200"
+                    className="w-10 h-10 rounded-xl shrink-0 border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)] group-hover:scale-105 flex items-center justify-center font-mono text-[11px] font-bold transition-[transform,background-color,color] duration-200"
                   >
                     {tech.code}
                   </div>
@@ -128,11 +126,11 @@ export function TechExpertiseSection({lang}: TechExpertiseSectionProps) {
                     </p>
                     <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">{roleText}</p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

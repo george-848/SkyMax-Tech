@@ -140,9 +140,9 @@
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 5rem;
-    overflow-x: hidden;
+    overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -150,8 +150,7 @@
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    transition: background-color 200ms ease, color 200ms ease;
-    overflow-x: hidden;
+    overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -204,6 +203,10 @@
 .animate-hero-swing {
   animation: hero-swing 12s ease-in-out infinite;
   transform-origin: center center;
+}
+
+.animate-paused {
+  animation-play-state: paused !important;
 }
 
 .navy-grid {

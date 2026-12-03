@@ -245,12 +245,14 @@ export function ContactSection({lang, preselectedService}: ContactSectionProps) 
   return (
     <section
       id="contact"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-hidden"
+      className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-secondary)] text-[var(--text-primary)] relative overflow-x-clip"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-10 w-96 h-96 rounded-full blur-[120px]"
-        style={{backgroundColor: 'var(--accent-glow)'}}
+        className="pointer-events-none absolute top-4 right-4 w-[30rem] h-[30rem] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -344,7 +346,7 @@ export function ContactSection({lang, preselectedService}: ContactSectionProps) 
 
               <a
                 href="tel:+233545452076"
-                className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-all duration-200 group"
+                className="flex items-start gap-4 p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] hover:-translate-y-0.5 transition-[transform,border-color] duration-200 group"
                 style={{boxShadow: 'var(--shadow-card)'}}
               >
                 <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
