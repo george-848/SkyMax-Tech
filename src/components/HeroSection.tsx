@@ -34,7 +34,7 @@ export function HeroSection({onStartProject, onViewProjects, lang}: HeroSectionP
   return (
     <section
       id="hero"
-      className="relative bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-10 border-b border-[var(--border-subtle)]"
+      className="relative bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-10 border-b border-[var(--border-subtle)]"
     >
       {/* Visible animated backdrop cropped to upper portion + theme-aware contrast scrim */}
       <div className="absolute inset-0 pointer-events-none">

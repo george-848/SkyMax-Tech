@@ -50,10 +50,10 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-5">
         <div
-          className={`flex items-center justify-between gap-2.5 xl:gap-6 transition-all duration-300 ${
-            scrolled || mobileOpen ? 'py-2.5' : 'py-3 sm:py-3.5'
+          className={`flex items-center justify-between gap-2 xl:gap-4 transition-all duration-300 ${
+            scrolled || mobileOpen ? 'py-0.5' : 'py-1'
           }`}
         >
           {/* Zone 1: Clean single-line brand mark */}
@@ -63,14 +63,14 @@ export function Navbar({activeSection, onNavigate, lang, onSelectLanguage}: Navb
               e.preventDefault();
               handleNav('hero');
             }}
-            className="inline-flex items-center gap-2 sm:gap-2.5 text-[var(--text-primary)] font-bold text-[15px] sm:text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md"
+            className="inline-flex items-center gap-1.5 sm:gap-2 text-[var(--text-primary)] font-bold text-[15px] sm:text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md"
             style={{fontFamily: 'var(--font-display)'}}
           >
             <img
               src={COMPANY_INFO.logoUrl}
               alt={`${COMPANY_INFO.name} logo`}
               referrerPolicy="no-referrer"
-              className="h-12 sm:h-14 w-auto max-w-[200px] rounded-lg object-contain shrink-0"
+              className="h-20 sm:h-24 lg:h-28 w-auto max-w-[320px] rounded-lg object-contain shrink-0"
             />
             <span>{COMPANY_INFO.name}</span>
           </a>

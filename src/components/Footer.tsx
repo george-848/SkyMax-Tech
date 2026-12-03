@@ -65,7 +65,7 @@ export function Footer({lang, onNavigate, onOpenService, onOpenLegal}: FooterPro
                 src={COMPANY_INFO.logoUrl}
                 alt={`${COMPANY_INFO.name} logo`}
                 referrerPolicy="no-referrer"
-                className="h-12 sm:h-14 w-auto max-w-[200px] rounded-lg object-contain shrink-0"
+                className="h-20 sm:h-24 w-auto max-w-[300px] rounded-lg object-contain shrink-0"
               />
               <span>{COMPANY_INFO.name}</span>
             </a>

@@ -136,7 +136,7 @@ export const SAAS_WEB_APPS: SaasAppItem[] = [
 export const COMPANY_INFO = {
   name: 'SkyMax Technology',
   shortMark: 'ST',
-  logoUrl: 'https://i.imgur.com/XlMYnDb.png',
+  logoUrl: 'https://i.imgur.com/qp4tkqX.png',
   tagline: 'Business IT, Cloud & SaaS Software',
   footerIntro:
     'Simple web software, cloud hosting, office Wi-Fi, and CCTV security from one team.',
